@@ -263,27 +263,34 @@ function drawBulletin(role,command){
   '<p class="quiet">Radio copy rendered from '+guideById[role].name+'’s real reply to <code>'+escHtml(command)+'</code>. '+
   (transport==='offline'?'Start the development server to send the same command to real uAgents.':'The bridge can send this command to real uAgents and replay their replies on air.')+
   ' Advisory only — nobody approves anything on air.</p>',
-  [btn('Another format',cycleAir,'primary'),btn('The Morning Frequency',morningShow),btn('Close',hide)],true);
+  [btn('The Morning Frequency',morningShow,'primary'),btn('Another format',cycleAir),btn('Close',hide)],true);
 }
 function cycleAir(){
  const kinds=AIR_KINDS;
  airKind=kinds[(kinds.indexOf(airKind)+1)%kinds.length];
  drawBulletin(speaker,prompts(current)[speaker]);
 }
+let showPending=false;
 async function morningShow(){
+ if(showPending)return;
+ showPending=true;
  const command=prompts(current).pip;
  let text=showText(command),mode='offline script';
  if(transport!=='offline'){
   const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),45000);
   try{
    const response=await fetch('/show',{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({run_id:id,command})});
+    body:JSON.stringify({run_id:id,command}),signal:ctl.signal});
    if(!response.ok)throw Error();
    const packet=await response.json();
    if(packet.run_id!==id||packet.command!==command||typeof packet.text!=='string')throw Error();
+   if(packet.text!==showText(command,undefined,packet.mode))throw Error();
    text=packet.text;mode=packet.mode;
   }catch{note('Live show unavailable. Broadcasting the scripted one.')}
+  finally{clearTimeout(timer)}
  }
+ showPending=false;
  record('Morning Frequency',{mode});
  modal('PENGUIN RADIO · On Air','The Morning Frequency',
   '<pre class="broadcast">'+escHtml(text)+'</pre>'+

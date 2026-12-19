@@ -69,7 +69,13 @@ class HostedResolver(AlmanacApiResolver):
         allowed = []
         for endpoint in endpoints:
             url = urlsplit(endpoint)
-            if (url.scheme == 'https' and url.port in (None, 443)
+            try:
+                port = url.port
+            except ValueError:
+                continue
+            if (url.scheme == 'https' and port in (None, 443)
+                    and url.username is None and url.password is None
+                    and not url.query and not url.fragment
                     and (url.hostname == 'agentverse.ai' or (url.hostname or '').endswith('.agentverse.ai'))):
                 allowed.append(endpoint)
         return (addr, allowed) if addr == destination else (None, [])
@@ -104,7 +110,7 @@ class Station:
         self.slots = asyncio.Semaphore(3)
 
     async def close(self):
-        tasks = [a._message_queue_task for a in self.local.values()]
+        tasks = [a._message_queue_task for a in self.local.values() if a._message_queue_task is not None]
         for task in tasks:
             task.cancel()
         await asyncio.gather(*tasks, return_exceptions=True)
@@ -120,27 +126,37 @@ class Station:
                 or (result.role, result.run_id, result.command) != (role, run, cmd)
                 or len(result.answer) > 2048):
             raise ValueError('No matching reply')
+        def _reject_constant(token):
+            raise ValueError(f'Invalid JSON constant: {token}')
         return dict(run_id=run, role=role, command=cmd, source=self.mode,
-                    answer=json.loads(result.answer))
+                    answer=json.loads(result.answer, parse_constant=_reject_constant))
 
     async def show(self, cmd, run):
         """Turn one real wire exchange into a Morning Frequency transcript."""
         wires = []
+        expected_pip = handlers.pip(cmd)
         first = await self.ask('pip', cmd, run)
         pip_answer = first['answer']
-        if not isinstance(pip_answer, dict):
+        if not isinstance(pip_answer, dict) or pip_answer != expected_pip:
             raise ValueError('No matching reply')
         wires.append(dict(role='pip', command=cmd, answer=pip_answer, note=frequency.NOTE_PIP))
         dot_cmd = pip_answer.get('dot_prompt')
         if (not isinstance(dot_cmd, str) or len(dot_cmd) > 64
                 or not re.fullmatch('[A-Za-z0-9 ]+', dot_cmd)):
             raise ValueError('No matching reply')
+        expected_dot = handlers.dot(dot_cmd)
         dot_answer = (await self.ask('dot', dot_cmd, run))['answer']
+        if not isinstance(dot_answer, dict) or dot_answer != expected_dot:
+            raise ValueError('No matching reply')
         wires.append(dict(role='dot', command=dot_cmd, answer=dot_answer, note=frequency.NOTE_DOT))
         once_answer = (await self.ask('miso', 'CHECK once once', run))['answer']
+        if not isinstance(once_answer, dict) or once_answer != handlers.miso('CHECK once once'):
+            raise ValueError('No matching reply')
         wires.append(dict(role='miso', command='CHECK once once', answer=once_answer,
                           note=frequency.NOTE_ONCE))
         daily_answer = (await self.ask('miso', 'CHECK once daily', run))['answer']
+        if not isinstance(daily_answer, dict) or daily_answer != handlers.miso('CHECK once daily'):
+            raise ValueError('No matching reply')
         wires.append(dict(role='miso', command='CHECK once daily', answer=daily_answer,
                           note=frequency.NOTE_DAILY))
         mode = 'hosted · uAgents' if self.mode == 'hosted' else 'loopback · uAgents'
@@ -193,10 +209,11 @@ class Station:
                 reply = await asyncio.wait_for(self.show(*request), 60)
             else:
                 reply = await asyncio.wait_for(self.ask(*request), 10)
+            payload = json.dumps(reply, allow_nan=False).encode()
         except Exception as exc:
             print(f'{request[0]} unavailable ({type(exc).__name__})', flush=True)
             return await respond(502)
-        return await respond(200, json.dumps(reply, allow_nan=False).encode())
+        return await respond(200, payload)
 
 
 async def open_local(server, origin):

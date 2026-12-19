@@ -2,6 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="assets/fi.svg" type="image/svg+xml">
+<meta name="description" content="Penguin Radio (PGN-106.5): multi-agent pirate radio powered by Fetch.ai uAgents (Pip, Dot, Miso) with independent route-coverage audits and one-use verification tickets.">
+<meta property="og:title" content="Penguin Radio (PGN-106.5) · Fetch.ai uAgents">
+<meta property="og:description" content="Three Fetch.ai uAgents compute bus splits, audit who gets left out on air, and gate dispatch behind one-use tickets.">
+<meta property="og:image" content="assets/studio.webp">
 <title>Penguin Radio · Futurism Institute</title>
 <style>
 :root{--ink:#101935;--night:#080e20;--panel:#131e39;--muted:#afbdd5;--hair:#324260;--pale:#faf3df;--gold:#ffd171;--ice:#94ddcf;--sky:#94c4ff;--alert:#ffac8d;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--round:ui-rounded,'SF Pro Rounded','Avenir Next','Trebuchet MS',system-ui,sans-serif}
@@ -97,7 +102,7 @@ dialog .actions{margin-top:17px}dialog .row button{min-height:36px;padding:7px 1
 @media(max-width:355px){header{flex-wrap:wrap}.brand small{display:none}.titleline .tag{font-size:9px}.sums .large{font-size:21px}}
 </style></head>
 <body>
-<header><div class="brand"><img src="@MARK@" alt=""><div><b>Futurism Institute</b><small>Local simulation</small></div></div>
+<header><div class="brand"><img src="@MARK@" alt=""><div><b>Futurism Institute</b><small>106.5 FM · Fetch.ai uAgents</small></div></div>
 <div class="headbuttons"><button class="ghost" id="reset">Reset</button><button id="history">Log <span id="count">0</span></button></div></header>
 <main>
 <div class="titleline"><div><h1>Penguin <span>Radio</span></h1><p>You run Bay City’s buses. Who gets left behind?</p></div>
@@ -153,7 +158,7 @@ dialog .actions{margin-top:17px}dialog .row button{min-height:36px;padding:7px 1
 <p>The game calculates the timetable in this tab. Check agents lets you compare replies with those calculations. A hosted check sends fictional route numbers and a duration test. Only you can approve a simulated run. A reload clears the tab. Export the log before leaving.</p>
 </details></div>
 </main>
-<footer>Futurism Institute &nbsp; / &nbsp; The Penguin Department of Human Affairs &nbsp; · &nbsp; Design prototype</footer>
+<footer>Futurism Institute &nbsp; / &nbsp; The Penguin Department of Human Affairs &nbsp; · &nbsp; <a href="demo.html" style="color:var(--ice)">Demo video</a> &nbsp; · &nbsp; <a href="https://github.com/BentleyMoon/penguin-radio" style="color:var(--gold)">GitHub &amp; uAgents</a></footer>
 <dialog id="modal" aria-labelledby="modaltype"><div class="row"><small id="modaltype"></small><button id="close">Close</button></div><div id="body"></div><div class="actions" id="buttons"></div></dialog>
 <dialog id="sources" aria-labelledby="sourcesTitle">
 <div class="row"><h2 id="sourcesTitle">Check the morning</h2><button id="sourcesClose">Close</button></div>

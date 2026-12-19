@@ -2,6 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="assets/fi.svg" type="image/svg+xml">
+<meta name="description" content="Penguin Radio (PGN-106.5): multi-agent pirate radio powered by Fetch.ai uAgents (Pip, Dot, Miso) with independent route-coverage audits and one-use verification tickets.">
+<meta property="og:title" content="Penguin Radio (PGN-106.5) · Fetch.ai uAgents">
+<meta property="og:description" content="Three Fetch.ai uAgents compute bus splits, audit who gets left out on air, and gate dispatch behind one-use tickets.">
+<meta property="og:image" content="assets/studio.webp">
 <title>Penguin Radio · Futurism Institute</title>
 <style>
 :root{--ink:#101935;--night:#080e20;--panel:#131e39;--muted:#afbdd5;--hair:#324260;--pale:#faf3df;--gold:#ffd171;--ice:#94ddcf;--sky:#94c4ff;--alert:#ffac8d;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--round:ui-rounded,'SF Pro Rounded','Avenir Next','Trebuchet MS',system-ui,sans-serif}
@@ -240,7 +245,7 @@ button,header button,.headbuttons button,.titleline nav button,#storybuttons but
 
 </style></head>
 <body>
-<header><div class="brand"><img src="assets/fi.svg" alt=""><div><b>Futurism Institute</b><small>Local simulation</small></div></div>
+<header><div class="brand"><img src="assets/fi.svg" alt=""><div><b>Futurism Institute</b><small>106.5 FM · Fetch.ai uAgents</small></div></div>
 <div class="headbuttons"><button class="ghost" id="reset">Reset</button><button id="history">Log <span id="count">0</span></button></div></header>
 <main>
 <div class="titleline"><div><h1>Penguin <span>Radio</span></h1><p>You run Bay City’s buses. Who gets left behind?</p></div>
@@ -296,7 +301,7 @@ button,header button,.headbuttons button,.titleline nav button,#storybuttons but
 <p>The game calculates the timetable in this tab. Check agents lets you compare replies with those calculations. A hosted check sends fictional route numbers and a duration test. Only you can approve a simulated run. A reload clears the tab. Export the log before leaving.</p>
 </details></div>
 </main>
-<footer>Futurism Institute &nbsp; / &nbsp; The Penguin Department of Human Affairs &nbsp; · &nbsp; Design prototype</footer>
+<footer>Futurism Institute &nbsp; / &nbsp; The Penguin Department of Human Affairs &nbsp; · &nbsp; <a href="demo.html" style="color:var(--ice)">Demo video</a> &nbsp; · &nbsp; <a href="https://github.com/BentleyMoon/penguin-radio" style="color:var(--gold)">GitHub &amp; uAgents</a></footer>
 <dialog id="modal" aria-labelledby="modaltype"><div class="row"><small id="modaltype"></small><button id="close">Close</button></div><div id="body"></div><div class="actions" id="buttons"></div></dialog>
 <dialog id="sources" aria-labelledby="sourcesTitle">
 <div class="row"><h2 id="sourcesTitle">Check the morning</h2><button id="sourcesClose">Close</button></div>
@@ -710,7 +715,7 @@ function describe(role) {
 function drawChecks() {
   const commands=prompts(current), expected=expectedReplies(current);
   output('transportInfo',transport==='offline'?
-    'This file runs locally. Start the development server to contact uAgents, or check recorded replies below.':
+    'Browser studio mode (no local bridge detected). Run python bridge.py to query live Fetch.ai uAgents, or check recorded replies below.':
     transport==='hosted'?'Send the three commands below to the configured hosted agents. The ticket stays here.':
     'Run three uAgents on this computer. Miso tests a daily request without using your ticket.');
   $('requestChecks').hidden=transport==='offline';
@@ -1128,27 +1133,34 @@ function drawBulletin(role,command){
   '<p class="quiet">Radio copy rendered from '+guideById[role].name+'’s real reply to <code>'+escHtml(command)+'</code>. '+
   (transport==='offline'?'Start the development server to send the same command to real uAgents.':'The bridge can send this command to real uAgents and replay their replies on air.')+
   ' Advisory only — nobody approves anything on air.</p>',
-  [btn('Another format',cycleAir,'primary'),btn('The Morning Frequency',morningShow),btn('Close',hide)],true);
+  [btn('The Morning Frequency',morningShow,'primary'),btn('Another format',cycleAir),btn('Close',hide)],true);
 }
 function cycleAir(){
  const kinds=AIR_KINDS;
  airKind=kinds[(kinds.indexOf(airKind)+1)%kinds.length];
  drawBulletin(speaker,prompts(current)[speaker]);
 }
+let showPending=false;
 async function morningShow(){
+ if(showPending)return;
+ showPending=true;
  const command=prompts(current).pip;
  let text=showText(command),mode='offline script';
  if(transport!=='offline'){
   const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),45000);
   try{
    const response=await fetch('/show',{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({run_id:id,command})});
+    body:JSON.stringify({run_id:id,command}),signal:ctl.signal});
    if(!response.ok)throw Error();
    const packet=await response.json();
    if(packet.run_id!==id||packet.command!==command||typeof packet.text!=='string')throw Error();
+   if(packet.text!==showText(command,undefined,packet.mode))throw Error();
    text=packet.text;mode=packet.mode;
   }catch{note('Live show unavailable. Broadcasting the scripted one.')}
+  finally{clearTimeout(timer)}
  }
+ showPending=false;
  record('Morning Frequency',{mode});
  modal('PENGUIN RADIO · On Air','The Morning Frequency',
   '<pre class="broadcast">'+escHtml(text)+'</pre>'+

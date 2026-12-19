@@ -375,20 +375,28 @@ radio = Protocol(name='PenguinRadio', version='1.0.0')
 async def on_request(ctx: Context, sender: str, msg: RadioRequest):
     if len(msg.run_id) > 64 or len(msg.command) > 256:
         return
-    await ctx.send(sender, RadioResponse(run_id=msg.run_id, role=ROLE,
-                                        command=msg.command, answer=reply(ROLE, msg.command)))
+    try:
+        await ctx.send(sender, RadioResponse(run_id=msg.run_id, role=ROLE,
+                                            command=msg.command, answer=reply(ROLE, msg.command)))
+    except Exception:
+        ctx.logger.exception('Failed to send RadioResponse')
 
 
 @channel.on_message(ChatMessage)
 async def on_chat(ctx: Context, sender: str, msg: ChatMessage):
-    ack = ChatAcknowledgement(timestamp=datetime.now(timezone.utc), acknowledged_msg_id=msg.msg_id)
-    await ctx.send(sender, ack)
-    text = msg.text()
-    if not text:
-        return
-    answer = reply(ROLE, text)
-    content = [TextContent(type='text', text=answer), EndSessionContent(type='end-session')]
-    await ctx.send(sender, ChatMessage(timestamp=datetime.now(timezone.utc), msg_id=uuid4(), content=content))
+    try:
+        ack = ChatAcknowledgement(timestamp=datetime.now(timezone.utc), acknowledged_msg_id=msg.msg_id)
+        await ctx.send(sender, ack)
+        text = ' '.join(c.text for c in msg.content if isinstance(c, TextContent)).strip()
+        if not text:
+            return
+        answer = reply(ROLE, text)
+        content = [TextContent(type='text', text=answer)]
+        if not answer.startswith('Try '):
+            content.append(EndSessionContent(type='end-session'))
+        await ctx.send(sender, ChatMessage(timestamp=datetime.now(timezone.utc), msg_id=uuid4(), content=content))
+    except Exception:
+        ctx.logger.exception('Failed to handle ChatMessage')
 
 
 @channel.on_message(ChatAcknowledgement)
@@ -397,6 +405,6 @@ async def on_ack(ctx: Context, sender: str, msg: ChatAcknowledgement):
 
 
 agent.include(radio)
-agent.include(channel, publish_manifest=__name__ == '__main__')
+agent.include(channel, publish_manifest=not __name__.startswith('agents.'))
 if __name__ == '__main__':
     agent.run()

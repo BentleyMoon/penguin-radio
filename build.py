@@ -20,6 +20,8 @@ for portable in [False,True] if '--portable' in sys.argv else [False]:
     out=(root/'Penguin-Radio-Sandbox.html') if not portable else root.parent/'Penguin-Radio-Portable.html'
     out.write_text(text,encoding='utf-8',newline='\n')
     print(out.name,out.stat().st_size)
+    if not portable:
+        (root/'index.html').write_text(text,encoding='utf-8',newline='\n')
 
 # Keep the hosted templates independently pasteable.
 templates=root/'agents'

@@ -92,7 +92,7 @@ function describe(role) {
 function drawChecks() {
   const commands=prompts(current), expected=expectedReplies(current);
   output('transportInfo',transport==='offline'?
-    'This file runs locally. Start the development server to contact uAgents, or check recorded replies below.':
+    'Browser studio mode (no local bridge detected). Run python bridge.py to query live Fetch.ai uAgents, or check recorded replies below.':
     transport==='hosted'?'Send the three commands below to the configured hosted agents. The ticket stays here.':
     'Run three uAgents on this computer. Miso tests a daily request without using your ticket.');
   $('requestChecks').hidden=transport==='offline';

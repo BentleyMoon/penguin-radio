@@ -8,12 +8,12 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
-GENERATED = ['Penguin-Radio-Sandbox.html', 'agents/pip_hosted.py', 'agents/dot_hosted.py',
-             'agents/miso_hosted.py']
+GENERATED = ['Penguin-Radio-Sandbox.html', 'index.html', 'agents/pip_hosted.py',
+             'agents/dot_hosted.py', 'agents/miso_hosted.py']
 # Only these files enter the development archive. Keep private notes, addresses,
 # user receipts, environments and history out of it.
 SOURCE = [
-    '.gitattributes', '.gitignore', 'README.md', 'Rehearse.cmd', 'WRITEUP.md',
+    '.gitattributes', '.gitignore', 'LICENSE', 'README.md', 'Rehearse.cmd', 'WRITEUP.md',
     'addresses.example.json', 'broadcasts.json', 'build.py', 'bridge.py', 'verify.py',
     'requirements.txt', 'fixtures.json', 'check-reference.cjs',
     'agents/__init__.py', 'agents/chat.tpl', 'agents/frequency.py', 'agents/handlers.py',
@@ -45,7 +45,7 @@ def main():
         for name in GENERATED:
             if (ROOT / name).read_bytes() != (project / name).read_bytes():
                 raise SystemExit(f'{name} is stale. Run python build.py.')
-        print('Clean build matches all four generated files.')
+        print(f'Clean build matches all {len(GENERATED)} generated files.')
         if args.zip:
             with zipfile.ZipFile(args.zip, 'x', zipfile.ZIP_DEFLATED) as archive:
                 for name in SOURCE + GENERATED:
