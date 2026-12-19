@@ -1,0 +1,1 @@
+"""Penguin Radio deterministic roles and generated hosted entry points."""

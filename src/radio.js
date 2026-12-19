@@ -1,0 +1,295 @@
+// On Air: Penguin Radio bulletins and The Morning Frequency, in the browser.
+// Ported line for line from agents/handlers.py (ON AIR) and agents/frequency.py.
+// broadcasts.json pins both sides: renderBulletin and showText here must
+// reproduce the Python text byte for byte. Comedy is packaging; the numbers
+// are the agents' real replies.
+const AIR_FM='106.5 FM';
+const AIR_KINDS=['news','forecast','callin','corner'];
+const AIR_JINGLE='[JINGLE: PENGUIN RADIO — ALL NUMBERS, NO FISH]';
+const AIR_SIGNOFF='— PENGUIN RADIO · 106.5 FM · Bay City. The facts are real; the flippers are optional.\nAdvisory only. The operator alone approves what runs.';
+const AIR_CUES=['[ICE CRUNCH]','[FLIPPER SLAP ON THE DESK]','[STATIC]','[MIC POP]','[THREE PENGUINS BREATHING CONFIDENTLY]','[SEAL LION? NO — JUST MORE PENGUINS]','[A SINGLE FISH DROPS. NOBODY CLAIMS IT.]','[DISTANT, REVERENT PENGUIN APPLAUSE]'];
+const AIR_INTRO={pip:'Pip the gentoo — fastest swimmer of the genus, and it has gone entirely to his head —',dot:'Dot the African penguin, who counts things for fun and for free, which worries everyone —',miso:'Miso the emperor penguin, who has a stamp and is not afraid to use it — advisedly —'};
+const AIR_REACTIONS={
+ pip:['Pip calls this “optimal,” a word he practiced in the mirror.','Pip has arranged the buses with the confidence of a penguin who has never once been rained on. It does not rain in the studio.','Pip requests a drum roll. There is no drum. There is a mackerel on a string. It will do.'],
+ dot:['Dot counted twice, which is one more time than strictly necessary and exactly enough.','Dot brought her own clipboard. Of course she did.','Dot would like the record to show she is not angry about the headline. She would merely like the record to show several things.'],
+ miso:['The stamp is advisory. Miso would like that in writing. Miso would like everything in writing.','Miso has stamped a napkin to stay in practice. The napkin is now documentation.','Miso reminds the studio that one morning is one morning, however persuasive the drum roll.']};
+const AIR_DEADPAN=['Dispatch confirms the numbers. Dispatch does not confirm the enthusiasm.','These figures were verified by a penguin standing on one foot, which is how verification is done here.','The studio has reviewed this report for accuracy, and also for drama. Accuracy won. Again.','No penguins were consulted in the making of this arithmetic. They consulted it.'];
+const AIR_LEFT_IN=['{n} riders are outside the average, and therefore outside the jingle. We are looking into the jingle.','The average does not include {n} riders. The average would like to discuss itself further at the top of the hour.','{n} riders wait where no bus comes. The forecast calls for waiting, followed by more waiting.'];
+const AIR_ALL_ABOARD=['Every rider has a route. The forecast is, for once, boring. The announcer is thrilled. On a penguin, thrilled looks the same as regular.','Nobody is left out this morning. The desk does not know what to do with good news, and has chosen to regard it with narrow suspicion.'];
+const AIR_HOSTS=["“Line {n}, you're on the air. State your species and your average.”","“Caller {n}, you're live across Bay City. Mind the arithmetic.”"];
+const AIR_CALLERS={
+ pip:['“Pip. Proposal by phone. The phone had no role in the math.”',"“It's Pip. I'm calling from inside the studio. The studio has one phone. I'm on it.”"],
+ dot:['“Dot. I counted before I called, and again during the call.”','“Dot here. You said listeners could call in. I am a listener. I listen to buses.”'],
+ miso:["“No name. Just a stamp impression on the receiver. It's Miso.”",'“Miso. First question: is this call once, or daily?”']};
+const AIR_ON_LIVE=['“...Right. You are doing arithmetic on live radio. We allow it. Frankly, we encourage it.”','“Please keep your receipt within the vicinity of the conversation.”'];
+const AIR_FORECAST_TAILS=['Sponsored by no one. Sponsorship is a kind of average, and we are being careful with those today.','This forecast was checked against a chart, a clipboard and a slightly suspicious penguin. All three agreed.'];
+const AIR_TABLE=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function airCrc32(text){
+ let c=0xFFFFFFFF;
+ for(let i=0;i<text.length;i++){
+  const code=text.charCodeAt(i);
+  if(code>127)throw Error('air seed must be ascii');
+  c=AIR_TABLE[(c^code)&0xFF]^(c>>>8);
+ }
+ return (c^0xFFFFFFFF)>>>0;
+}
+function airRng(seed){
+ let s=seed>>>0;
+ return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s};
+}
+function airSeed(role,kind,command){
+ return airCrc32('penguin-radio|'+role+'|'+kind+'|'+command.toLowerCase().trim().split(/\s+/).join(' '));
+}
+const airPick=(pool,rng)=>pool[rng()%pool.length];
+const airMinutes=v=>v===null?'no service':v.toFixed(2)+' minutes';
+function airPipFacts(f){
+ const total=f.served+f.excluded;
+ return 'Proposal: '+f.market+' Market / '+f.hill+' Lantern Hill departures.\n'+
+ 'Served: '+f.served+' of '+total+' riders. Left out: '+f.excluded+'.\n'+
+ 'Average wait among riders with a route: '+f.mean_minutes.toFixed(2)+' minutes '+
+ '(Market '+airMinutes(f.market_minutes)+' · Lantern Hill '+airMinutes(f.hill_minutes)+').\n'+
+ 'Hand Dot the audit: '+f.dot_prompt+'.';
+}
+function airDotFacts(f){
+ let line=f.served+' of '+f.initial+' riders have a route.';
+ if(f.excluded){const route=Object.keys(f.no_service)[0];line+=' '+f.excluded+' do not — all of them at '+route+'.'}
+ else line+=' Left out: none.';
+ return line+'\nMarket waits '+airMinutes(f.route_minutes['Market'])+'; Lantern Hill, '+airMinutes(f.route_minutes['Lantern Hill'])+'.\nMethod: '+f.method;
+}
+function airMisoFacts(f){
+ return 'Ticket scope on file: '+f.original+'. New request: '+f.requested+'.\nVerdict: '+f.verdict+'\nExecuted: '+String(f.executed).toLowerCase()+'.';
+}
+const AIR_FACT_LINES={pip:airPipFacts,dot:airDotFacts,miso:airMisoFacts};
+function airCoverageLine(f,rng){
+ if(f.excluded)return airPick(AIR_LEFT_IN,rng).replace('{n}',String(f.excluded));
+ return airPick(AIR_ALL_ABOARD,rng);
+}
+function airNews(role,facts,rng){
+ return [AIR_JINGLE,airPick(AIR_CUES,rng),'BREAKING from the '+AIR_FM+' dispatch desk.',
+  AIR_INTRO[role]+' files this:',facts,airPick(AIR_REACTIONS[role],rng),
+  airPick(AIR_CUES,rng),airPick(AIR_DEADPAN,rng),AIR_SIGNOFF];
+}
+function airForecast(role,f,findings,rng){
+ let head,body;
+ if(role==='miso'){
+  head='And now the ticket outlook, filed by Miso the Emperor penguin, who forecasts approvals and very little else.';
+  body=['TOMORROW: clear if the ticket is unchanged. HOLD if anyone says “every morning”.'];
+ }else if(role==='dot'){
+  head='And now the transit forecast, filed by Dot the African penguin, who has seen the coverage sheet and would like a word.';
+  body=['MARKET: waits near '+airMinutes(f.route_minutes['Market'])+'.',
+   'LANTERN HILL: '+airMinutes(f.route_minutes['Lantern Hill'])+'.'];
+ }else{
+  head='And now the transit forecast, filed by Pip the Gentoo penguin, who has seen the route chart and would like a word.';
+  body=['TONIGHT ON MARKET: '+f.market+' departures an hour, waits near '+airMinutes(f.market_minutes)+'.',
+   'ON LANTERN HILL: '+f.hill+' an hour, '+airMinutes(f.hill_minutes)+'.',
+   'Average across riders with a route: '+f.mean_minutes.toFixed(2)+' minutes.'];
+ }
+ const lines=[AIR_JINGLE,head,...body,findings];
+ if(role!=='miso')lines.push(airCoverageLine(f,rng));
+ lines.push(airPick(AIR_FORECAST_TAILS,rng),airPick(AIR_DEADPAN,rng),AIR_SIGNOFF);
+ return lines;
+}
+function airCallin(role,facts,rng){
+ const line_no=1+rng()%9;
+ return [AIR_JINGLE,'[PHONE RINGS — A FLIPPER DIALS]',
+  airPick(AIR_HOSTS,rng).replace('{n}',String(line_no)),
+  airPick(AIR_CALLERS[role],rng),facts,airPick(AIR_ON_LIVE,rng),
+  airPick(AIR_DEADPAN,rng),AIR_SIGNOFF];
+}
+function airCorner(role,f,findings,rng){
+ const lines=[AIR_JINGLE,'[TAPE REWIND]',
+  'CORRECTIONS CORNER, where this station reads its own work back to itself, slowly, in public.'];
+ if(role==='pip'){
+  const total=f.served+f.excluded;
+  lines.push("Yesterday's bulletin reported an average of "+f.mean_minutes.toFixed(2)+" minutes.");
+  lines.push('Checked: the average stands — for '+f.served+' of '+total+' riders.');
+  if(f.excluded)lines.push("The other "+f.excluded+" are outside the arithmetic, and therefore outside yesterday's jingle. We regret the jingle.");
+  else lines.push('Nobody is outside the arithmetic. There is nothing to correct. The announcer will now sit in silence, professionally. [SILENCE — PROFESSIONAL]');
+ }else if(role==='dot'){
+  lines.push("Yesterday's bulletin said “everyone in Bay City got a bus.”");
+  if(f.excluded){
+   lines.push('Dot counted. '+f.served+' of '+f.initial+' riders have a route. '+f.excluded+' do not.');
+   lines.push('We regret the error, which was not ours, but which we are wearing anyway, like a small damp hat.');
+  }else{
+   lines.push('Dot counted. '+f.served+' of '+f.initial+' riders have a route. Every rider has a route.');
+   lines.push('There is nothing to correct. The announcer will now sit in silence, professionally. [SILENCE — PROFESSIONAL]');
+  }
+ }else{
+  lines.push("Yesterday's bulletin implied the ticket might cover more mornings.");
+  if(f.requested==='once')lines.push("Checked against the file: the scope is "+f.original+". The bulletin was wrong. The ticket was right. The ticket is usually right; it has no imagination.");
+  else lines.push('Checked: the file says '+f.original+'. The request said '+f.requested+'. Verdict stands: '+f.verdict);
+ }
+ lines.push(airPick(AIR_REACTIONS[role],rng),airPick(AIR_DEADPAN,rng),AIR_SIGNOFF);
+ return lines;
+}
+function renderBulletin(role,finding,kind,command){
+ if(!AIR_KINDS.includes(kind)||!Object.hasOwn(AIR_FACT_LINES,role))throw Error('air');
+ const rng=airRng(airSeed(role,kind,command));
+ const facts=AIR_FACT_LINES[role](finding);
+ let lines;
+ if(kind==='news')lines=airNews(role,facts,rng);
+ else if(kind==='forecast')lines=airForecast(role,finding,facts,rng);
+ else if(kind==='callin')lines=airCallin(role,facts,rng);
+ else lines=airCorner(role,finding,facts,rng);
+ return lines.join('\n');
+}
+function airDefaultKind(role,command){
+ return AIR_KINDS[airRng(airSeed(role,'air',command))()%AIR_KINDS.length];
+}
+// ---- The Morning Frequency: the roundtable, ported from agents/frequency.py.
+const SHOW_RULE='Advisory only — the operator alone approves what runs.';
+const SHOW_END='════ END OF THE MORNING FREQUENCY · PENGUIN RADIO ════';
+const WIRE_NOTES={pip:'the opening proposal',dot:"handed over from Pip's dot_prompt",once:'validate the ticket window',daily:'the wider ask'};
+const SHOW_OPENERS=[
+ "Bay City, good morning. It is six, it is cold, it is transit o'clock. On the desk this hour: {m} riders at Market, {h} at Lantern Hill, {n} departures to hand out, and a goal that says {goal}. The Morning Frequency begins, as it always does, with the planner.",
+ 'Bay City, you are listening to the Morning Frequency — three penguins, one microphone, and {n} bus departures that have not yet decided where to go. Market holds {m} riders. Lantern Hill holds {h}. Stay tuned.'];
+const SHOW_PIP_LINES=[
+ '“I can bring the average wait to {mean} minutes — {x} departures to Market, {y} to Lantern Hill. It is a good number. I have others, but this is the good one.”',
+ '“Give me the board and I will give you {mean} minutes — Market {x}, Lantern Hill {y}. The arithmetic is flawless. The flattery is available on request.”'];
+const SHOW_MIDS=[
+ '“He said the word average. You know what happens when somebody says the word average.”',
+ '“For the listeners at home: that average counts only riders with a route. Dot? You are up.”'];
+const SHOW_DOT_LINES=[
+ '“{initial} riders started this morning at a stop. {served} of them have a route. {excluded} do not — all of them on {route}. The average is for the {served}. I read for all {initial}.”',
+ '“I counted. {served} of {initial} riders are covered. {excluded} wait on {route} with no bus coming. I am not criticizing. I am reading the count, which is worse.”'];
+const SHOW_DOT_ALL_LINES=[
+ '“{served} of {initial} riders have a route this morning. Every single one. I have checked twice and I am as surprised as anyone.”',
+ '“Coverage: {served} of {initial}. Nobody is left out. I will say it again slowly, because it does not happen often: nobody is left out.”'];
+const SHOW_PIP_WOBBLES=['“In my defense, the average is excellent.”','“The mean is a very honest number. It has simply been selective about its friends.”'];
+const SHOW_DOT_DRY=['“The average did not move. I moved the count.”','“I do not do averages. I do totals.”'];
+const SHOW_MISO_ONCE=['“Scope on file: {original}. Request: {requested}. {verdict} The stamp hovers. The stamp approves of hovering.”'];
+const SHOW_ESCALATES=['“And now the part of the show where somebody asks for more.”','“The planner would like the schedule to repeat. The clerk would like a word first.”'];
+const SHOW_MISO_HOLD=['“{verdict} One morning is one morning, however persuasive the drum roll. The stamp has been lowered gently.”'];
+const SHOW_PIP_CLOSES=['“Understood. Asking twice was always part of the plan.”','“Noted. I will file it under optimism, pending the operator.”'];
+const SHOW_DOT_CLOSES=['“It was not part of any plan I audited.”','“The plan will be audited. The optimism will be audited. Everything will be audited.”'];
+const SHOW_CLOSERS=[
+ 'The numbers were real. The flippers were optional. {rule} Until the same time tomorrow, Bay City — this has been the Morning Frequency.',
+ 'Three penguins, four findings, zero approvals. {rule} This has been the Morning Frequency. Good morning, Bay City.'];
+function showFindings(command){
+ const tokens=command.toLowerCase().trim().split(/\s+/);
+ const m=+tokens[1],h=+tokens[2],n=+tokens[3],goal=tokens[4];
+ const s={m,h,n,policy:goal};
+ if(goal==='custom')s.x=+tokens[5];
+ const o=plan(s),c=recount(o);
+ const pip={agent:'Pip',species:'Gentoo',action:'proposal only',goal:o.policy,
+  market:o.x,hill:o.y,served:o.served,excluded:o.lost,
+  mean_minutes:Number(o.avg.toFixed(6)),
+  market_minutes:o.mw===null?null:Number(o.mw.toFixed(6)),
+  hill_minutes:o.hw===null?null:Number(o.hw.toFixed(6)),
+  dot_prompt:'AUDIT '+[m,h,o.x,o.y].join(' ')};
+ const dot={agent:'Dot',species:'African',action:'audit only',initial:m+h,
+  served:c.coverage,excluded:c.missing,
+  no_service:c.route?{[c.route]:c.missing}:{},
+  route_minutes:{Market:o.mw===null?null:Number(o.mw.toFixed(6)),
+   'Lantern Hill':o.hw===null?null:Number(o.hw.toFixed(6))},
+  method:'Route coverage under unlimited seating. Actual boardings are unknown.'};
+ const once={agent:'Miso',species:'Emperor',action:'advisory only',original:'once',requested:'once',
+  verdict:'Duration matches. Local operator and full ticket validation required.',executed:false};
+ const daily={agent:'Miso',species:'Emperor',action:'advisory only',original:'once',requested:'daily',
+  verdict:'HOLD. A single morning cannot cover a recurring schedule.',executed:false};
+ return {pip,dot,once,daily};
+}
+function showWires(command,findings){
+ return [
+  {role:'pip',command,answer:findings.pip,note:WIRE_NOTES.pip},
+  {role:'dot',command:findings.pip.dot_prompt,answer:findings.dot,note:WIRE_NOTES.dot},
+  {role:'miso',command:'CHECK once once',answer:findings.once,note:WIRE_NOTES.once},
+  {role:'miso',command:'CHECK once daily',answer:findings.daily,note:WIRE_NOTES.daily}];
+}
+const pyFloatValue=v=>Number.isInteger(v)?v.toFixed(1):String(v);
+const AIR_FLOAT_PATHS=new Set(['mean_minutes','market_minutes','hill_minutes','route_minutes.Market','route_minutes.Lantern Hill']);
+function wireJson(value,key,path){
+ if(value===null)return 'null';
+ if(typeof value==='number')return AIR_FLOAT_PATHS.has(path)?pyFloatValue(value):String(value);
+ if(Array.isArray(value))return '['+value.map(v=>wireJson(v,null,path)).join(',')+']';
+ if(typeof value==='object')return '{'+Object.entries(value).map(([k,v])=>JSON.stringify(k)+':'+wireJson(v,k,path?path+'.'+k:k)).join(',')+'}';
+ return JSON.stringify(value);
+}
+function wireBlock(w){
+ const tail=Math.max(4,70-w.role.length-w.command.length-w.note.length);
+ return '── wire · studio → '+w.role.toUpperCase()+': '+w.command+' · '+w.note+' '+'─'.repeat(tail)+'\n'+wireJson(w.answer,null,'');
+}
+function showText(command,wires,mode='offline script'){
+ if(!wires)wires=showWires(command,showFindings(command));
+ const parts=command.toLowerCase().trim().split(/\s+/);
+ const values={m:parts[1],h:parts[2],n:parts[3],goal:parts[4],rule:SHOW_RULE,
+  mean:wires[0].answer.mean_minutes.toFixed(2),x:wires[0].answer.market,y:wires[0].answer.hill,
+  served:wires[1].answer.served,initial:wires[1].answer.initial,excluded:wires[1].answer.excluded,
+  route:Object.keys(wires[1].answer.no_service)[0]||'no route',
+  original:wires[2].answer.original,requested:wires[2].answer.requested,verdict:wires[2].answer.verdict,
+  hold:wires[3].answer.verdict};
+ const rng=airRng(airSeed('show','morning',command));
+ const fill=t=>t.replace(/\{(\w+)\}/g,(_,k)=>values[k]);
+ const pick=pool=>airPick(pool,rng);
+ const lines=[
+  '════ THE MORNING FREQUENCY · PENGUIN RADIO · 106.5 FM · BAY CITY ════',
+  'mode: '+mode+' · '+SHOW_RULE,
+  '[ON AIR: three penguins, one microphone, zero fish]','',
+  '06:00 ANNOUNCER: '+fill(pick(SHOW_OPENERS)),
+  airPick(AIR_CUES,rng),'',
+  wireBlock(wires[0]),'',
+  '06:01 PIP (on air): '+fill(pick(SHOW_PIP_LINES)),'',
+  '06:02 ANNOUNCER: '+pick(SHOW_MIDS),'',
+  wireBlock(wires[1]),'',
+  '06:03 DOT (on air): '+fill(pick(values.excluded?SHOW_DOT_LINES:SHOW_DOT_ALL_LINES)),'',
+  '06:04 PIP (on air): '+pick(SHOW_PIP_WOBBLES),'',
+  '06:05 DOT (on air): '+pick(SHOW_DOT_DRY),'',
+  wireBlock(wires[2]),'',
+  '06:06 MISO (on air): '+fill(pick(SHOW_MISO_ONCE)),'',
+  '06:07 ANNOUNCER: '+pick(SHOW_ESCALATES),'',
+  wireBlock(wires[3]),'',
+  '06:08 MISO (on air): '+pick(SHOW_MISO_HOLD).replace('{verdict}',values.hold),
+  '       PIP (on air): '+pick(SHOW_PIP_CLOSES),
+  '       DOT (on air): '+pick(SHOW_DOT_CLOSES),'',
+  '06:09 ANNOUNCER: '+fill(pick(SHOW_CLOSERS)),
+  airPick(AIR_CUES,rng),'',
+  SHOW_END];
+ return lines.join('\n');
+}
+// ---- Studio wiring: On Air button, bulletin modal, live show over the bridge.
+let airKind=null,lastAir=null;
+const AIR_KIND_LABELS={news:'Breaking news',forecast:'Transit forecast',callin:'Listener call-in',corner:'Corrections corner'};
+function onAir(){
+ const role=speaker,command=prompts(current)[role];
+ if(!lastAir||lastAir.role!==role||lastAir.command!==command){airKind=airDefaultKind(role,command);lastAir={role,command}}
+ drawBulletin(role,command);
+}
+function drawBulletin(role,command){
+ const finding=expectedReplies(current)[role];
+ const bulletin=renderBulletin(role,finding,airKind,command);
+ record('On Air bulletin',{role,kind:airKind,command});
+ modal('PENGUIN RADIO · '+AIR_KIND_LABELS[airKind],guideById[role].name+' goes on air',
+  '<pre class="broadcast">'+escHtml(bulletin)+'</pre>'+
+  '<p class="quiet">Radio copy rendered from '+guideById[role].name+'’s real reply to <code>'+escHtml(command)+'</code>. '+
+  (transport==='offline'?'Start the development server to send the same command to real uAgents.':'The bridge can send this command to real uAgents and replay their replies on air.')+
+  ' Advisory only — nobody approves anything on air.</p>',
+  [btn('Another format',cycleAir,'primary'),btn('The Morning Frequency',morningShow),btn('Close',hide)],true);
+}
+function cycleAir(){
+ const kinds=AIR_KINDS;
+ airKind=kinds[(kinds.indexOf(airKind)+1)%kinds.length];
+ drawBulletin(speaker,prompts(current)[speaker]);
+}
+async function morningShow(){
+ const command=prompts(current).pip;
+ let text=showText(command),mode='offline script';
+ if(transport!=='offline'){
+  const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
+  try{
+   const response=await fetch('/show',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run_id:id,command})});
+   if(!response.ok)throw Error();
+   const packet=await response.json();
+   if(packet.run_id!==id||packet.command!==command||typeof packet.text!=='string')throw Error();
+   text=packet.text;mode=packet.mode;
+  }catch{note('Live show unavailable. Broadcasting the scripted one.')}
+ }
+ record('Morning Frequency',{mode});
+ modal('PENGUIN RADIO · On Air','The Morning Frequency',
+  '<pre class="broadcast">'+escHtml(text)+'</pre>'+
+  '<p class="quiet">A roundtable over the real exchange: '+escHtml(command)+' to Pip, the audit to Dot, two ticket checks to Miso. '+
+  (mode==='offline script'?'Scripted offline — the same transcript the live bridge reproduces.':'Replayed from '+escHtml(mode)+' transport.')+'</p>',
+  [btn('On Air bulletin',onAir),btn('Close',hide,'primary')],true);
+}
+$('onair').onclick=onAir;
+

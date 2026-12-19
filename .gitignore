@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.env*
+*.local.json
+*.private.json
+*.pem
+*.key
+*.log
+*_data.json
+Penguin-Radio-receipt*.json
+Penguin-Radio-Portable.html
+node_modules/
+.private/

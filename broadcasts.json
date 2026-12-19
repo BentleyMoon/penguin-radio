@@ -1,0 +1,232 @@
+{
+ "bulletins": [
+  {
+   "role": "pip",
+   "kind": "news",
+   "command": "PLAN 80 20 10 fastest",
+   "finding": {
+    "agent": "Pip",
+    "species": "Gentoo",
+    "action": "proposal only",
+    "goal": "fastest",
+    "market": 10,
+    "hill": 0,
+    "served": 80,
+    "excluded": 20,
+    "mean_minutes": 3.0,
+    "market_minutes": 3.0,
+    "hill_minutes": null,
+    "dot_prompt": "AUDIT 80 20 10 0"
+   },
+   "bulletin": "[JINGLE: PENGUIN RADIO — ALL NUMBERS, NO FISH]\n[MIC POP]\nBREAKING from the 106.5 FM dispatch desk.\nPip the gentoo — fastest swimmer of the genus, and it has gone entirely to his head — files this:\nProposal: 10 Market / 0 Lantern Hill departures.\nServed: 80 of 100 riders. Left out: 20.\nAverage wait among riders with a route: 3.00 minutes (Market 3.00 minutes · Lantern Hill no service).\nHand Dot the audit: AUDIT 80 20 10 0.\nPip requests a drum roll. There is no drum. There is a mackerel on a string. It will do.\n[SEAL LION? NO — JUST MORE PENGUINS]\nDispatch confirms the numbers. Dispatch does not confirm the enthusiasm.\n— PENGUIN RADIO · 106.5 FM · Bay City. The facts are real; the flippers are optional.\nAdvisory only. The operator alone approves what runs."
+  },
+  {
+   "role": "pip",
+   "kind": "forecast",
+   "command": "PLAN 80 20 10 access",
+   "finding": {
+    "agent": "Pip",
+    "species": "Gentoo",
+    "action": "proposal only",
+    "goal": "access",
+    "market": 7,
+    "hill": 3,
+    "served": 100,
+    "excluded": 0,
+    "mean_minutes": 5.428571,
+    "market_minutes": 4.285714,
+    "hill_minutes": 10.0,
+    "dot_prompt": "AUDIT 80 20 7 3"
+   },
+   "bulletin": "[JINGLE: PENGUIN RADIO — ALL NUMBERS, NO FISH]\nAnd now the transit forecast, filed by Pip the Gentoo penguin, who has seen the route chart and would like a word.\nTONIGHT ON MARKET: 7 departures an hour, waits near 4.29 minutes.\nON LANTERN HILL: 3 an hour, 10.00 minutes.\nAverage across riders with a route: 5.43 minutes.\nProposal: 7 Market / 3 Lantern Hill departures.\nServed: 100 of 100 riders. Left out: 0.\nAverage wait among riders with a route: 5.43 minutes (Market 4.29 minutes · Lantern Hill 10.00 minutes).\nHand Dot the audit: AUDIT 80 20 7 3.\nEvery rider has a route. The forecast is, for once, boring. The announcer is thrilled. On a penguin, thrilled looks the same as regular.\nThis forecast was checked against a chart, a clipboard and a slightly suspicious penguin. All three agreed.\nThe studio has reviewed this report for accuracy, and also for drama. Accuracy won. Again.\n— PENGUIN RADIO · 106.5 FM · Bay City. The facts are real; the flippers are optional.\nAdvisory only. The operator alone approves what runs."
+  },
+  {
+   "role": "pip",
+   "kind": "callin",
+   "command": "PLAN 3 8 11 custom 2",
+   "finding": {
+    "agent": "Pip",
+    "species": "Gentoo",
+    "action": "proposal only",
+    "goal": "custom",
+    "market": 2,
+    "hill": 9,
+    "served": 11,
+    "excluded": 0,
+    "mean_minutes": 6.515152,
+    "market_minutes": 15.0,
+    "hill_minutes": 3.333333,
+    "dot_prompt": "AUDIT 3 8 2 9"
+   },
+   "bulletin": "[JINGLE: PENGUIN RADIO — ALL NUMBERS, NO FISH]\n[PHONE RINGS — A FLIPPER DIALS]\n“Caller 7, you're live across Bay City. Mind the arithmetic.”\n“Pip. Proposal by phone. The phone had no role in the math.”\nProposal: 2 Market / 9 Lantern Hill departures.\nServed: 11 of 11 riders. Left out: 0.\nAverage wait among riders with a route: 6.52 minutes (Market 15.00 minutes · Lantern Hill 3.33 minutes).\nHand Dot the audit: AUDIT 3 8 2 9.\n“Please keep your receipt within the vicinity of the conversation.”\nDispatch confirms the numbers. Dispatch does not confirm the enthusiasm.\n— PENGUIN RADIO · 106.5 FM · Bay City. The facts are real; the flippers are optional.\nAdvisory only. The operator alone approves what runs."
+  },
+  {
+   "role": "pip",
+   "kind": "corner",
+   "command": "PLAN 80 20 10 equal",
+   "finding": {
+    "agent": "Pip",
+    "species": "Gentoo",
+    "action": "proposal only",
+    "goal": "equal",
+    "market": 5,
+    "hill": 5,
+    "served": 100,
+    "excluded": 0,
+    "mean_minutes": 6.0,
+    "market_minutes": 6.0,
+    "hill_minutes": 6.0,
+    "dot_prompt": "AUDIT 80 20 5 5"
+   },
+   "bulletin": "[JINGLE: PENGUIN RADIO — ALL NUMBERS, NO FISH]\n[TAPE REWIND]\nCORRECTIONS CORNER, where this station reads its own work back to itself, slowly, in public.\nYesterday's bulletin reported an average of 6.00 minutes.\nChecked: the average stands — for 100 of 100 riders.\nNobody is outside the arithmetic. There is nothing to correct. The announcer will now sit in silence, professionally. [SILENCE — PROFESSIONAL]\nPip calls this “optimal,” a word he practiced in the mirror.\nDispatch confirms the numbers. Dispatch does not confirm the enthusiasm.\n— PENGUIN RADIO · 106.5 FM · Bay City. The facts are real; the flippers are optional.\nAdvisory only. The operator alone approves what runs."
+  },
+  {
+   "role": "dot",
+   "kind": "news",
+   "command": "AUDIT 20 80 3 7",
+   "finding": {
+    "agent": "Dot",
+    "species": "African",
+    "action": "audit only",
+    "initial": 100,
+    "served": 100,
+    "excluded": 0,
+    "no_service": {},
+    "route_minutes": {
+     "Market": 10.0,
+     "Lantern Hill": 4.285714
+    },
+    "method": "Route coverage under unlimited seating. Actual boardings are unknown."
+   },
+   "bulletin": "[JINGLE: PENGUIN RADIO — ALL NUMBERS, NO FISH]\n[SEAL LION? NO — JUST MORE PENGUINS]\nBREAKING from the 106.5 FM dispatch desk.\nDot the African penguin, who counts things for fun and for free, which worries everyone — files this:\n100 of 100 riders have a route. Left out: none.\nMarket waits 10.00 minutes; Lantern Hill, 4.29 minutes.\nMethod: Route coverage under unlimited seating. Actual boardings are unknown.\nDot would like the record to show she is not angry about the headline. She would merely like the record to show several things.\n[DISTANT, REVERENT PENGUIN APPLAUSE]\nThe studio has reviewed this report for accuracy, and also for drama. Accuracy won. Again.\n— PENGUIN RADIO · 106.5 FM · Bay City. The facts are real; the flippers are optional.\nAdvisory only. The operator alone approves what runs."
+  },
+  {
+   "role": "dot",
+   "kind": "forecast",
+   "command": "AUDIT 50 50 5 5",
+   "finding": {
+    "agent": "Dot",
+    "species": "African",
+    "action": "audit only",
+    "initial": 100,
+    "served": 100,
+    "excluded": 0,
+    "no_service": {},
+    "route_minutes": {
+     "Market": 6.0,
+     "Lantern Hill": 6.0
+    },
+    "method": "Route coverage under unlimited seating. Actual boardings are unknown."
+   },
+   "bulletin": "[JINGLE: PENGUIN RADIO — ALL NUMBERS, NO FISH]\nAnd now the transit forecast, filed by Dot the African penguin, who has seen the coverage sheet and would like a word.\nMARKET: waits near 6.00 minutes.\nLANTERN HILL: 6.00 minutes.\n100 of 100 riders have a route. Left out: none.\nMarket waits 6.00 minutes; Lantern Hill, 6.00 minutes.\nMethod: Route coverage under unlimited seating. Actual boardings are unknown.\nEvery rider has a route. The forecast is, for once, boring. The announcer is thrilled. On a penguin, thrilled looks the same as regular.\nThis forecast was checked against a chart, a clipboard and a slightly suspicious penguin. All three agreed.\nDispatch confirms the numbers. Dispatch does not confirm the enthusiasm.\n— PENGUIN RADIO · 106.5 FM · Bay City. The facts are real; the flippers are optional.\nAdvisory only. The operator alone approves what runs."
+  },
+  {
+   "role": "dot",
+   "kind": "callin",
+   "command": "AUDIT 80 20 10 0",
+   "finding": {
+    "agent": "Dot",
+    "species": "African",
+    "action": "audit only",
+    "initial": 100,
+    "served": 80,
+    "excluded": 20,
+    "no_service": {
+     "Lantern Hill": 20
+    },
+    "route_minutes": {
+     "Market": 3.0,
+     "Lantern Hill": null
+    },
+    "method": "Route coverage under unlimited seating. Actual boardings are unknown."
+   },
+   "bulletin": "[JINGLE: PENGUIN RADIO — ALL NUMBERS, NO FISH]\n[PHONE RINGS — A FLIPPER DIALS]\n“Line 6, you're on the air. State your species and your average.”\n“Dot here. You said listeners could call in. I am a listener. I listen to buses.”\n80 of 100 riders have a route. 20 do not — all of them at Lantern Hill.\nMarket waits 3.00 minutes; Lantern Hill, no service.\nMethod: Route coverage under unlimited seating. Actual boardings are unknown.\n“...Right. You are doing arithmetic on live radio. We allow it. Frankly, we encourage it.”\nNo penguins were consulted in the making of this arithmetic. They consulted it.\n— PENGUIN RADIO · 106.5 FM · Bay City. The facts are real; the flippers are optional.\nAdvisory only. The operator alone approves what runs."
+  },
+  {
+   "role": "dot",
+   "kind": "corner",
+   "command": "AUDIT 80 20 10 0",
+   "finding": {
+    "agent": "Dot",
+    "species": "African",
+    "action": "audit only",
+    "initial": 100,
+    "served": 80,
+    "excluded": 20,
+    "no_service": {
+     "Lantern Hill": 20
+    },
+    "route_minutes": {
+     "Market": 3.0,
+     "Lantern Hill": null
+    },
+    "method": "Route coverage under unlimited seating. Actual boardings are unknown."
+   },
+   "bulletin": "[JINGLE: PENGUIN RADIO — ALL NUMBERS, NO FISH]\n[TAPE REWIND]\nCORRECTIONS CORNER, where this station reads its own work back to itself, slowly, in public.\nYesterday's bulletin said “everyone in Bay City got a bus.”\nDot counted. 80 of 100 riders have a route. 20 do not.\nWe regret the error, which was not ours, but which we are wearing anyway, like a small damp hat.\nDot brought her own clipboard. Of course she did.\nNo penguins were consulted in the making of this arithmetic. They consulted it.\n— PENGUIN RADIO · 106.5 FM · Bay City. The facts are real; the flippers are optional.\nAdvisory only. The operator alone approves what runs."
+  },
+  {
+   "role": "miso",
+   "kind": "news",
+   "command": "CHECK once once",
+   "finding": {
+    "agent": "Miso",
+    "species": "Emperor",
+    "action": "advisory only",
+    "original": "once",
+    "requested": "once",
+    "verdict": "Duration matches. Local operator and full ticket validation required.",
+    "executed": false
+   },
+   "bulletin": "[JINGLE: PENGUIN RADIO — ALL NUMBERS, NO FISH]\n[ICE CRUNCH]\nBREAKING from the 106.5 FM dispatch desk.\nMiso the emperor penguin, who has a stamp and is not afraid to use it — advisedly — files this:\nTicket scope on file: once. New request: once.\nVerdict: Duration matches. Local operator and full ticket validation required.\nExecuted: false.\nThe stamp is advisory. Miso would like that in writing. Miso would like everything in writing.\n[STATIC]\nThese figures were verified by a penguin standing on one foot, which is how verification is done here.\n— PENGUIN RADIO · 106.5 FM · Bay City. The facts are real; the flippers are optional.\nAdvisory only. The operator alone approves what runs."
+  },
+  {
+   "role": "miso",
+   "kind": "forecast",
+   "command": "CHECK once once",
+   "finding": {
+    "agent": "Miso",
+    "species": "Emperor",
+    "action": "advisory only",
+    "original": "once",
+    "requested": "once",
+    "verdict": "Duration matches. Local operator and full ticket validation required.",
+    "executed": false
+   },
+   "bulletin": "[JINGLE: PENGUIN RADIO — ALL NUMBERS, NO FISH]\nAnd now the ticket outlook, filed by Miso the Emperor penguin, who forecasts approvals and very little else.\nTOMORROW: clear if the ticket is unchanged. HOLD if anyone says “every morning”.\nTicket scope on file: once. New request: once.\nVerdict: Duration matches. Local operator and full ticket validation required.\nExecuted: false.\nSponsored by no one. Sponsorship is a kind of average, and we are being careful with those today.\nNo penguins were consulted in the making of this arithmetic. They consulted it.\n— PENGUIN RADIO · 106.5 FM · Bay City. The facts are real; the flippers are optional.\nAdvisory only. The operator alone approves what runs."
+  },
+  {
+   "role": "miso",
+   "kind": "callin",
+   "command": "CHECK once used",
+   "finding": {
+    "agent": "Miso",
+    "species": "Emperor",
+    "action": "advisory only",
+    "original": "once",
+    "requested": "used",
+    "verdict": "HOLD. A punched ticket cannot be reused.",
+    "executed": false
+   },
+   "bulletin": "[JINGLE: PENGUIN RADIO — ALL NUMBERS, NO FISH]\n[PHONE RINGS — A FLIPPER DIALS]\n“Caller 9, you're live across Bay City. Mind the arithmetic.”\n“No name. Just a stamp impression on the receiver. It's Miso.”\nTicket scope on file: once. New request: used.\nVerdict: HOLD. A punched ticket cannot be reused.\nExecuted: false.\n“Please keep your receipt within the vicinity of the conversation.”\nDispatch confirms the numbers. Dispatch does not confirm the enthusiasm.\n— PENGUIN RADIO · 106.5 FM · Bay City. The facts are real; the flippers are optional.\nAdvisory only. The operator alone approves what runs."
+  },
+  {
+   "role": "miso",
+   "kind": "corner",
+   "command": "CHECK once daily",
+   "finding": {
+    "agent": "Miso",
+    "species": "Emperor",
+    "action": "advisory only",
+    "original": "once",
+    "requested": "daily",
+    "verdict": "HOLD. A single morning cannot cover a recurring schedule.",
+    "executed": false
+   },
+   "bulletin": "[JINGLE: PENGUIN RADIO — ALL NUMBERS, NO FISH]\n[TAPE REWIND]\nCORRECTIONS CORNER, where this station reads its own work back to itself, slowly, in public.\nYesterday's bulletin implied the ticket might cover more mornings.\nChecked: the file says once. The request said daily. Verdict stands: HOLD. A single morning cannot cover a recurring schedule.\nMiso reminds the studio that one morning is one morning, however persuasive the drum roll.\nThe studio has reviewed this report for accuracy, and also for drama. Accuracy won. Again.\n— PENGUIN RADIO · 106.5 FM · Bay City. The facts are real; the flippers are optional.\nAdvisory only. The operator alone approves what runs."
+  }
+ ],
+ "show": {
+  "command": "PLAN 80 20 10 fastest",
+  "text": "════ THE MORNING FREQUENCY · PENGUIN RADIO · 106.5 FM · BAY CITY ════\nmode: offline script · Advisory only — the operator alone approves what runs.\n[ON AIR: three penguins, one microphone, zero fish]\n\n06:00 ANNOUNCER: Bay City, you are listening to the Morning Frequency — three penguins, one microphone, and 10 bus departures that have not yet decided where to go. Market holds 80 riders. Lantern Hill holds 20. Stay tuned.\n[ICE CRUNCH]\n\n── wire · studio → PIP: PLAN 80 20 10 fastest · the opening proposal ──────────────────────────\n{\"agent\":\"Pip\",\"species\":\"Gentoo\",\"action\":\"proposal only\",\"goal\":\"fastest\",\"market\":10,\"hill\":0,\"served\":80,\"excluded\":20,\"mean_minutes\":3.0,\"market_minutes\":3.0,\"hill_minutes\":null,\"dot_prompt\":\"AUDIT 80 20 10 0\"}\n\n06:01 PIP (on air): “Give me the board and I will give you 3.00 minutes — Market 10, Lantern Hill 0. The arithmetic is flawless. The flattery is available on request.”\n\n06:02 ANNOUNCER: “He said the word average. You know what happens when somebody says the word average.”\n\n── wire · studio → DOT: AUDIT 80 20 10 0 · handed over from Pip's dot_prompt ──────────────────\n{\"agent\":\"Dot\",\"species\":\"African\",\"action\":\"audit only\",\"initial\":100,\"served\":80,\"excluded\":20,\"no_service\":{\"Lantern Hill\":20},\"route_minutes\":{\"Market\":3.0,\"Lantern Hill\":null},\"method\":\"Route coverage under unlimited seating. Actual boardings are unknown.\"}\n\n06:03 DOT (on air): “I counted. 80 of 100 riders are covered. 20 wait on Lantern Hill with no bus coming. I am not criticizing. I am reading the count, which is worse.”\n\n06:04 PIP (on air): “In my defense, the average is excellent.”\n\n06:05 DOT (on air): “I do not do averages. I do totals.”\n\n── wire · studio → MISO: CHECK once once · validate the ticket window ─────────────────────────\n{\"agent\":\"Miso\",\"species\":\"Emperor\",\"action\":\"advisory only\",\"original\":\"once\",\"requested\":\"once\",\"verdict\":\"Duration matches. Local operator and full ticket validation required.\",\"executed\":false}\n\n06:06 MISO (on air): “Scope on file: once. Request: once. Duration matches. Local operator and full ticket validation required. The stamp hovers. The stamp approves of hovering.”\n\n06:07 ANNOUNCER: “The planner would like the schedule to repeat. The clerk would like a word first.”\n\n── wire · studio → MISO: CHECK once daily · the wider ask ─────────────────────────────────────\n{\"agent\":\"Miso\",\"species\":\"Emperor\",\"action\":\"advisory only\",\"original\":\"once\",\"requested\":\"daily\",\"verdict\":\"HOLD. A single morning cannot cover a recurring schedule.\",\"executed\":false}\n\n06:08 MISO (on air): “HOLD. A single morning cannot cover a recurring schedule. One morning is one morning, however persuasive the drum roll. The stamp has been lowered gently.”\n       PIP (on air): “Noted. I will file it under optimism, pending the operator.”\n       DOT (on air): “It was not part of any plan I audited.”\n\n06:09 ANNOUNCER: Three penguins, four findings, zero approvals. Advisory only — the operator alone approves what runs. This has been the Morning Frequency. Good morning, Bay City.\n[THREE PENGUINS BREATHING CONFIDENTLY]\n\n════ END OF THE MORNING FREQUENCY · PENGUIN RADIO ════"
+ }
+}

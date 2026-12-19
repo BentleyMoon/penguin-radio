@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Penguin Radio · Futurism Institute</title>
+<style>
+:root{--ink:#101935;--night:#080e20;--panel:#131e39;--muted:#afbdd5;--hair:#324260;--pale:#faf3df;--gold:#ffd171;--ice:#94ddcf;--sky:#94c4ff;--alert:#ffac8d;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--round:ui-rounded,'SF Pro Rounded','Avenir Next','Trebuchet MS',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--pale);background:#0c152c;font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums;min-height:100vh;color-scheme:dark}
+main,footer,header{width:min(calc(100% - 40px),1200px);margin:auto}
+header,.row,.actions,.persona,.brand,.sums,.steps,.titleline,.tick,.twocol,.headbuttons{display:flex;align-items:center;gap:10px}
+header,.row,.titleline,.tick{justify-content:space-between}
+header{padding:17px 0;border-bottom:1px solid var(--hair)}
+.brand{gap:11px}.brand img{width:41px;height:41px}.brand b{display:block;font:650 18px/1.2 var(--round);letter-spacing:-.5px}
+small,.cap,dt,.tag{font:650 11px/1.4 var(--mono);letter-spacing:1.25px;text-transform:uppercase;color:var(--muted)}
+.brand small{letter-spacing:1.65px;font-size:10px}
+button,select,input{font:inherit;color:inherit;accent-color:var(--gold);min-width:0}
+button{border:1px solid #435575;padding:9px 14px;border-radius:10px;font-size:14px;font-weight:630;background:#1b2845;cursor:pointer;line-height:1.3;min-height:40px}
+button.primary{background:var(--gold);border-color:var(--gold);color:#151f32}
+button.light{color:#fff6dc;background:#152c41;border-color:#466c7e}
+button.ghost{background:transparent}
+button:disabled{opacity:.48;cursor:default}
+button:hover:enabled{border-color:var(--gold);filter:brightness(1.1)}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+button:active:enabled{transform:translateY(1px)}
+.headbuttons{gap:8px}header button{font-size:13px}
+.titleline{margin:20px 0 18px;flex-wrap:wrap}
+h1,h2,h3,.large{margin:0;font-family:var(--round);letter-spacing:-.04em;line-height:1.07}
+h1{font-size:clamp(34px,4.5vw,57px);font-weight:780}
+h1 span{color:var(--gold)}h2{font-size:23px}h3{font-size:19px}
+p{margin:0}strong,b{font-weight:680}
+.tag{border:1px solid var(--hair);background:#122043;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;border-radius:24px;padding:8px 12px}
+.tag:before{content:'';width:7px;height:7px;display:inline-block;border-radius:50%;background:var(--ice)}
+.stage{display:grid;grid-template-columns:minmax(0,1.43fr) minmax(350px,1fr);gap:18px;align-items:start}
+.box{background:linear-gradient(135deg,#172441,#101b34);border:1px solid var(--hair);border-radius:19px;overflow:hidden}
+.stage>div{display:grid;gap:16px}
+.hero{display:block;width:100%;aspect-ratio:1920/819;object-fit:cover}
+.persona{justify-content:stretch;background:#0d142c;border-bottom:1px solid var(--hair);gap:0;padding:0 10px}
+.persona button{width:33.333%;border:0;background:none;border-radius:0;border-bottom:3px solid transparent;padding:10px 0;color:var(--muted);font:650 16px var(--round)}
+.persona button span{font:500 12px system-ui;margin-left:5px}
+.persona button[aria-pressed=true]{background:#213250;border-color:var(--gold);color:var(--gold)}
+.say{padding:17px 20px 19px}
+.say p{font:clamp(19px,1.9vw,23px)/1.32 Georgia,serif;letter-spacing:-.25px;margin:9px 0 15px;min-height:2.64em}
+#who{color:var(--gold)}.actions{flex-wrap:wrap;gap:8px}
+.panel{padding:21px 22px}.panel>h2{margin:6px 0 20px}
+.section{border-top:1px solid var(--hair);margin-top:17px;padding-top:17px}
+.hint,#hint,footer{font-size:13px;line-height:1.5;color:var(--muted)}
+.dials{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.dials label,.slider{display:block;font-size:13px;color:#dae4f3}
+output{font-size:18px;font-weight:700;color:var(--pale)}
+input[type=range]{width:100%;margin:6px 0 1px;cursor:pointer;display:block;height:23px}
+#market{accent-color:var(--ice)}#hill{accent-color:var(--sky)}
+#policies{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 9px}
+#policies button{font-size:13px;padding:9px 2px;line-height:1.25;min-height:45px}
+#policies [aria-pressed=true]{background:#ffda83;color:var(--night);border-color:#ffda83}
+#hint{min-height:3em}.route{font-size:13px;font-weight:600;margin-top:10px}
+.teal{color:var(--ice)}.sky{color:var(--sky)}.warm{color:var(--gold)}.warn{color:var(--alert)}
+.price{margin:6px 0 12px}.large{font-size:34px}.large i{font-size:13px;letter-spacing:0;font-style:normal;color:var(--muted)}
+#splitbar{display:flex;gap:4px;margin:9px 0 0}
+#splitbar i{height:14px;flex:1;border-radius:3px;background:var(--ice)}
+#splitbar i.blue{background:var(--sky)}
+#authorize{width:100%;margin-top:17px;padding:13px}
+.review{padding:18px 20px 15px}.review .row{flex-wrap:wrap}
+.sums{gap:20px;align-items:start;margin:16px 0}.sums>div{flex:1;min-width:0}
+#crowd{display:grid;grid-template-columns:repeat(var(--num),1fr);gap:4px;width:100%}
+#crowd i{height:8px;background:var(--ice);border-radius:6px}#crowd i.blue{background:var(--sky)}
+#crowd .absent{border:1px solid #f6987a;background:repeating-linear-gradient(135deg,#f6987a 0 1px,transparent 1px 4px)}
+#note{margin-top:12px}
+#baseline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:#dbe5f5}
+#baseline button{font-size:12px;padding:7px 10px;min-height:35px}
+#pinline{display:block;padding:12px 0 0}
+.twocol{align-items:start;gap:18px;margin-top:17px}
+.twocol>details{flex:1;min-width:0;padding:16px 20px}
+summary{cursor:pointer;font-weight:640}
+details p{line-height:1.55;margin-top:12px;font-size:14px;color:#c5d2e5}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:9px 3px;border-bottom:1px solid var(--hair)}th:first-child,td:first-child{text-align:left}th{color:#c6d4ea;font-weight:500}
+td button{font-size:13px;padding:4px 9px;min-height:30px}
+tr.current{color:var(--gold);font-weight:700}
+footer{padding:18px 0 30px;letter-spacing:.2px}
+dialog{margin:auto;background:#14203c;border:1px solid #647692;box-shadow:0 15px 90px #0207199e;color:var(--pale);width:min(94vw,548px);max-height:92dvh;overflow:auto;border-radius:21px;padding:23px}
+dialog::backdrop{background:rgba(4,10,27,.75);backdrop-filter:blur(5px)}
+dialog h2{font-size:26px;margin:9px 0 12px}dialog p{margin:8px 0 15px}
+dialog .actions{margin-top:17px}dialog .row button{min-height:36px;padding:7px 14px}
+.stub{background:var(--pale);color:#0e1c30;padding:16px 18px;border-radius:12px;margin:13px 0 10px;border-left:9px solid #8bd3bf}
+.stub.change{border-color:#f78454}.stub b{font:750 25px/1.12 var(--round);letter-spacing:-1px}
+.stub small{color:#495468;display:block;margin-bottom:5px}.stub .tick{padding-top:9px;margin-top:11px;border-top:1px dashed #a09278;font-size:14px;gap:6px;flex-wrap:wrap}
+.stub mark{background:#ffc7a5;color:#762806;padding:0 5px;border-radius:4px}
+.stub .hole{display:inline-block;width:14px;height:14px;background:#101a30;border-radius:50%;margin-left:6px}
+#activity{max-height:40vh;overflow-y:auto}.item{padding:11px 0;border-bottom:1px solid var(--hair);font-size:14px}
+.item small{display:block;margin-bottom:4px}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:88vw;text-align:center;font-size:14px;background:#a6e9cf;color:#09172f;font-weight:650;padding:12px 15px;border-radius:12px;pointer-events:none;z-index:2}
+#toast:empty{display:none}
+@media(min-width:1020px) and (max-height:860px){header{padding:10px 0}.titleline{margin:12px 0}h1{font-size:40px}.hero{aspect-ratio:2.8;object-position:50% 60%}.panel{padding:16px 20px}.section{padding-top:12px;margin-top:12px}.review{padding:14px 18px}.say{padding:13px 18px}.say p{margin:8px 0 12px;font-size:19px}.sums{margin:10px 0}.stage>div{gap:12px}.large{font-size:29px}.panel>h2{margin-bottom:12px}#authorize{margin-top:12px}}
+@media(max-width:900px){.stage{grid-template-columns:1fr}main,footer,header{max-width:720px}.stage,.stage>div{gap:12px}.twocol{display:block}.twocol>details{margin-top:10px}.panel>h2{margin-bottom:12px}#hint{min-height:0}.say p{min-height:0}.titleline{margin:14px 0}.tag{font-size:10px}.persona button span{display:block;margin:3px 0 0}.tag{letter-spacing:.8px}#crowd{gap:3px}}
+@media(max-width:580px){main,footer,header{width:calc(100% - 22px)}.brand b{font-size:14px}.brand small{letter-spacing:1px;font-size:9px}.brand img{width:35px;height:35px}.brand{gap:6px}header{padding:11px 0;gap:5px}.headbuttons{gap:5px}.headbuttons button{font-size:12px;padding:7px 9px;min-height:36px}.titleline{flex-wrap:nowrap;gap:6px}.tag{padding:6px 8px;letter-spacing:.2px;font-size:10px}.tag:before{width:5px;height:5px}h1{font-size:30px}.panel,.say,.review{padding:15px}.persona button{font-size:15px;padding:9px 0}.sums{gap:8px}.sums small{letter-spacing:0;font-size:10px}.large{font-size:25px}.large i{font-size:11px}.say p{font-size:18px}#crowd{gap:2px}#crowd i{height:7px}.panel>h2{font-size:22px}.row{gap:6px}.row small{font-size:10px;letter-spacing:.7px}.actions button{font-size:13px;padding:10px}.twocol>details{padding:15px}dialog{padding:17px}.dials{gap:16px}}
+@media(max-width:355px){header{flex-wrap:wrap}.brand small{display:none}.titleline .tag{font-size:9px}.sums .large{font-size:21px}}
+</style></head>
+<body>
+<header><div class="brand"><img src="@MARK@" alt=""><div><b>Futurism Institute</b><small>Local simulation</small></div></div>
+<div class="headbuttons"><button class="ghost" id="reset">Reset</button><button id="history">Log <span id="count">0</span></button></div></header>
+<main>
+<div class="titleline"><div><h1>Penguin <span>Radio</span></h1><p>You run Bay City’s buses. Who gets left behind?</p></div>
+<nav aria-label="Crew and activities"><button id="onair" class="primary">On Air</button><button class="ghost" id="field">Field guide</button><button class="light" id="cases">Check reports</button><button id="connect">Check agents</button></nav></div>
+<div class="stage">
+<div>
+<section class="box">
+<img id="studioArt" class="hero" src="@SCENE@" alt="Pip the gentoo reads a route map. Dot the African penguin wears yellow headphones. Miso the emperor checks a ticket.">
+<div class="persona" aria-label="Choose a specialist" role="group">
+<button id="pip">Pip <span>Planner</span><em>Gentoo</em></button><button id="dot">Dot <span>Listener</span><em>African</em></button><button id="miso">Miso <span>Clerk</span><em>Emperor</em></button>
+</div>
+<div class="say"><div class="row"><small id="who"></small><small>Bay City · 06:00</small></div><div id="opener" class="external" hidden></div><div aria-live="polite" id="dialogue"></div><div class="actions" id="storybuttons"></div>
+<div id="sourceNote" role="status" hidden></div><div id="critique" class="external" hidden></div><div id="relay" class="external" hidden></div></div>
+</section>
+<section class="box review">
+<div class="row"><h2>Who gets a ride?</h2><div id="baseline"><button id="pin">Pin schedule</button><button id="compare">Compare</button></div></div>
+<div class="sums">
+<div><small>Mean wait</small><div class="large" id="avg"></div></div>
+<div><small>Served</small><div class="large" id="served"></div></div>
+<div><small>Left out</small><div class="large warn" id="lost"></div></div>
+</div>
+<div id="crowd" aria-hidden="true"></div>
+<p class="hint" id="note"></p>
+</section>
+</div>
+<section class="box panel" id="console">
+<div class="row"><small class="teal">Dispatch controls</small><small id="preview">Preview</small></div>
+<h2>One morning. Two routes.</h2>
+<div class="dials">
+<label><span class="row"><b class="teal">Market</b><output id="mOut"></output></span><input aria-label="Market riders" id="market" type="range" min="1" max="150" value="80"></label>
+<label><span class="row"><b class="sky">Lantern Hill</b><output id="hOut"></output></span><input aria-label="Lantern Hill riders" id="hill" type="range" min="1" max="150" value="20"></label>
+</div>
+<div class="hint">Riders per hour in each district</div>
+<label class="slider section"><span class="row">Departures per hour <output id="busOut"></output></span><input id="buses" type="range" aria-label="Total departures" min="2" max="24" value="10"></label>
+<div class="section"><small>What should Pip optimize?</small>
+<div id="policies"><button id="fastest">Fastest</button><button id="access">Both routes</button><button id="equal">Even split</button></div><p id="hint"></p></div>
+<div class="section"><div class="row"><small>Allocate departures</small><small class="warm" id="mode"></small></div>
+<div class="row route"><b class="teal" id="mLabel"></b><b class="sky" id="hLabel"></b></div><div id="splitbar" aria-hidden="true"></div>
+<input type="range" aria-label="Custom allocation to Market" min="0" max="10" value="10" id="allocation">
+<div class="row"><div id="mw"></div><div id="hw"></div></div>
+<p class="hint" id="pinline"></p></div>
+<button class="primary" id="authorize">Review this schedule →</button>
+</section></div>
+<div class="twocol">
+<div id="deskcard"><img id="reviewArt" src="@REVIEW@" alt=""><span><strong>Three reports. How many sources?</strong><span class="hint">Join Echo, Doze and Biscuit on the next shift.</span></span><button id="reviewButton">Review six cases →</button></div>
+</div>
+<div class="twocol">
+<details class="box"><summary>Explore every possible schedule</summary><div id="schedules"></div></details>
+<details class="box"><summary>How the simulation works</summary>
+<p>Each dot represents one person. Mint means Market, blue means Lantern Hill and stripes mean no service. Both routes have evenly spaced buses. Assume random arrivals, no transfers and unlimited seating. All departures have the same cost.</p>
+<p>At <i>n</i> departures per hour, average wait is 30 ÷ <i>n</i> minutes. At zero, a route has no service. The reported average counts only served people, weighted by district demand. Compare coverage before comparing headlines.</p>
+<p>Fastest minimizes the reported average. Both routes keeps at least one departure in each district. Even split divides departures as evenly as possible, then favors the lower average. You can also set the split yourself.</p>
+<p>The game calculates the timetable in this tab. Check agents lets you compare replies with those calculations. A hosted check sends fictional route numbers and a duration test. Only you can approve a simulated run. A reload clears the tab. Export the log before leaving.</p>
+</details></div>
+</main>
+<footer>Futurism Institute &nbsp; / &nbsp; The Penguin Department of Human Affairs &nbsp; · &nbsp; Design prototype</footer>
+<dialog id="modal" aria-labelledby="modaltype"><div class="row"><small id="modaltype"></small><button id="close">Close</button></div><div id="body"></div><div class="actions" id="buttons"></div></dialog>
+<dialog id="sources" aria-labelledby="sourcesTitle">
+<div class="row"><h2 id="sourcesTitle">Check the morning</h2><button id="sourcesClose">Close</button></div>
+<p id="transportInfo"></p>
+<div class="actions"><button id="requestChecks" class="primary">Run checks</button><button id="localOnly">Use local results</button></div>
+<p id="checkStatus" role="status"></p>
+<div id="readings"></div>
+<details id="manual"><summary>Use recorded agent replies</summary>
+<p>Send the three commands above in separate chats. Paste each original JSON reply for this schedule. These copies cannot prove who replied.</p>
+<label>Pip<textarea id="pipReply" maxlength="2048"></textarea></label>
+<label>Dot<textarea id="dotReply" maxlength="2048"></textarea></label>
+<label>Miso<textarea id="misoReply" maxlength="2048"></textarea></label>
+<button id="useRecording">Check recorded replies</button></details>
+<details id="marketplace"><summary>Credit marketplace work</summary>
+<p>Enter public excerpts from approved purchases. Use one record per creator. Keep private details out of the log. The critique and relay appear on Dot’s original 80 / 20 example.</p>
+<div id="credits"></div>
+<form id="contribution">
+<label>Use in the demo<select id="slot"><option value="opener">Station introduction</option><option value="critique">Headline review</option><option value="relay">Dot relay report</option></select></label>
+<div class="dials"><label>Listing<input id="listing" required maxlength="80"></label><label>Creator handle<input id="creator" required maxlength="56"></label></div>
+<label>When received, local time<input id="received" required type="datetime-local"></label>
+<label>Public prompt<textarea id="promptText" required maxlength="600"></textarea></label>
+<label>Actual response<textarea id="responseText" required maxlength="1600"></textarea></label>
+<label><input id="approved" required type="checkbox"> I checked this purchase and the public excerpt.</label>
+<button type="submit">Save recorded reply</button></form>
+<p id="marketStatus" role="status"></p>
+<label>Restore credits from a receipt<input type="file" id="importCredits" accept="application/json,.json"></label>
+</details>
+<div class="actions"><button id="exportChecks">Export JSON</button><button id="returnStudio" class="primary">Return to studio</button></div></dialog>
+<div id="toast" role="status"></div>
+<script>

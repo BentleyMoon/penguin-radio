@@ -1,0 +1,66 @@
+[
+  {
+    "command": "PLAN 80 20 10 fastest",
+    "market": 10,
+    "hill": 0,
+    "served": 80,
+    "excluded": 20,
+    "mean_minutes": 3.0
+  },
+  {
+    "command": "PLAN 80 20 10 access",
+    "market": 7,
+    "hill": 3,
+    "served": 100,
+    "excluded": 0,
+    "mean_minutes": 5.428571
+  },
+  {
+    "command": "PLAN 80 20 10 equal",
+    "market": 5,
+    "hill": 5,
+    "served": 100,
+    "excluded": 0,
+    "mean_minutes": 6.0
+  },
+  {
+    "command": "PLAN 20 80 10 fastest",
+    "market": 0,
+    "hill": 10,
+    "served": 80,
+    "excluded": 20,
+    "mean_minutes": 3.0
+  },
+  {
+    "command": "PLAN 20 80 10 access",
+    "market": 3,
+    "hill": 7,
+    "served": 100,
+    "excluded": 0,
+    "mean_minutes": 5.428571
+  },
+  {
+    "command": "PLAN 50 50 10 access",
+    "market": 5,
+    "hill": 5,
+    "served": 100,
+    "excluded": 0,
+    "mean_minutes": 6.0
+  },
+  {
+    "command": "PLAN 80 20 8 access",
+    "market": 5,
+    "hill": 3,
+    "served": 100,
+    "excluded": 0,
+    "mean_minutes": 6.8
+  },
+  {
+    "command": "PLAN 80 20 9 equal",
+    "market": 5,
+    "hill": 4,
+    "served": 100,
+    "excluded": 0,
+    "mean_minutes": 6.3
+  }
+]

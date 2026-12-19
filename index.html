@@ -1,0 +1,1163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Penguin Radio · Futurism Institute</title>
+<style>
+:root{--ink:#101935;--night:#080e20;--panel:#131e39;--muted:#afbdd5;--hair:#324260;--pale:#faf3df;--gold:#ffd171;--ice:#94ddcf;--sky:#94c4ff;--alert:#ffac8d;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--round:ui-rounded,'SF Pro Rounded','Avenir Next','Trebuchet MS',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--pale);background:#0c152c;font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums;min-height:100vh;color-scheme:dark}
+main,footer,header{width:min(calc(100% - 40px),1200px);margin:auto}
+header,.row,.actions,.persona,.brand,.sums,.steps,.titleline,.tick,.twocol,.headbuttons{display:flex;align-items:center;gap:10px}
+header,.row,.titleline,.tick{justify-content:space-between}
+header{padding:17px 0;border-bottom:1px solid var(--hair)}
+.brand{gap:11px}.brand img{width:41px;height:41px}.brand b{display:block;font:650 18px/1.2 var(--round);letter-spacing:-.5px}
+small,.cap,dt,.tag{font:650 11px/1.4 var(--mono);letter-spacing:1.25px;text-transform:uppercase;color:var(--muted)}
+.brand small{letter-spacing:1.65px;font-size:10px}
+button,select,input{font:inherit;color:inherit;accent-color:var(--gold);min-width:0}
+button{border:1px solid #435575;padding:9px 14px;border-radius:10px;font-size:14px;font-weight:630;background:#1b2845;cursor:pointer;line-height:1.3;min-height:40px}
+button.primary{background:var(--gold);border-color:var(--gold);color:#151f32}
+button.light{color:#fff6dc;background:#152c41;border-color:#466c7e}
+button.ghost{background:transparent}
+button:disabled{opacity:.48;cursor:default}
+button:hover:enabled{border-color:var(--gold);filter:brightness(1.1)}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+button:active:enabled{transform:translateY(1px)}
+.headbuttons{gap:8px}header button{font-size:13px}
+.titleline{margin:20px 0 18px;flex-wrap:wrap}
+h1,h2,h3,.large{margin:0;font-family:var(--round);letter-spacing:-.04em;line-height:1.07}
+h1{font-size:clamp(34px,4.5vw,57px);font-weight:780}
+h1 span{color:var(--gold)}h2{font-size:23px}h3{font-size:19px}
+p{margin:0}strong,b{font-weight:680}
+.tag{border:1px solid var(--hair);background:#122043;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;border-radius:24px;padding:8px 12px}
+.tag:before{content:'';width:7px;height:7px;display:inline-block;border-radius:50%;background:var(--ice)}
+.stage{display:grid;grid-template-columns:minmax(0,1.43fr) minmax(350px,1fr);gap:18px;align-items:start}
+.box{background:linear-gradient(135deg,#172441,#101b34);border:1px solid var(--hair);border-radius:19px;overflow:hidden}
+.stage>div{display:grid;gap:16px}
+.hero{display:block;width:100%;aspect-ratio:1920/819;object-fit:cover}
+.persona{justify-content:stretch;background:#0d142c;border-bottom:1px solid var(--hair);gap:0;padding:0 10px}
+.persona button{width:33.333%;border:0;background:none;border-radius:0;border-bottom:3px solid transparent;padding:10px 0;color:var(--muted);font:650 16px var(--round)}
+.persona button span{font:500 12px system-ui;margin-left:5px}
+.persona button[aria-pressed=true]{background:#213250;border-color:var(--gold);color:var(--gold)}
+.say{padding:17px 20px 19px}
+.say p{font:clamp(19px,1.9vw,23px)/1.32 Georgia,serif;letter-spacing:-.25px;margin:9px 0 15px;min-height:2.64em}
+#who{color:var(--gold)}.actions{flex-wrap:wrap;gap:8px}
+.panel{padding:21px 22px}.panel>h2{margin:6px 0 20px}
+.section{border-top:1px solid var(--hair);margin-top:17px;padding-top:17px}
+.hint,#hint,footer{font-size:13px;line-height:1.5;color:var(--muted)}
+.dials{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.dials label,.slider{display:block;font-size:13px;color:#dae4f3}
+output{font-size:18px;font-weight:700;color:var(--pale)}
+input[type=range]{width:100%;margin:6px 0 1px;cursor:pointer;display:block;height:23px}
+#market{accent-color:var(--ice)}#hill{accent-color:var(--sky)}
+#policies{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 9px}
+#policies button{font-size:13px;padding:9px 2px;line-height:1.25;min-height:45px}
+#policies [aria-pressed=true]{background:#ffda83;color:var(--night);border-color:#ffda83}
+#hint{min-height:3em}.route{font-size:13px;font-weight:600;margin-top:10px}
+.teal{color:var(--ice)}.sky{color:var(--sky)}.warm{color:var(--gold)}.warn{color:var(--alert)}
+.price{margin:6px 0 12px}.large{font-size:34px}.large i{font-size:13px;letter-spacing:0;font-style:normal;color:var(--muted)}
+#splitbar{display:flex;gap:4px;margin:9px 0 0}
+#splitbar i{height:14px;flex:1;border-radius:3px;background:var(--ice)}
+#splitbar i.blue{background:var(--sky)}
+#authorize{width:100%;margin-top:17px;padding:13px}
+.review{padding:18px 20px 15px}.review .row{flex-wrap:wrap}
+.sums{gap:20px;align-items:start;margin:16px 0}.sums>div{flex:1;min-width:0}
+#crowd{display:grid;grid-template-columns:repeat(var(--num),1fr);gap:4px;width:100%}
+#crowd i{height:8px;background:var(--ice);border-radius:6px}#crowd i.blue{background:var(--sky)}
+#crowd .absent{border:1px solid #f6987a;background:repeating-linear-gradient(135deg,#f6987a 0 1px,transparent 1px 4px)}
+#note{margin-top:12px}
+#baseline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:#dbe5f5}
+#baseline button{font-size:12px;padding:7px 10px;min-height:35px}
+#pinline{display:block;padding:12px 0 0}
+.twocol{align-items:start;gap:18px;margin-top:17px}
+.twocol>details{flex:1;min-width:0;padding:16px 20px}
+summary{cursor:pointer;font-weight:640}
+details p{line-height:1.55;margin-top:12px;font-size:14px;color:#c5d2e5}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:9px 3px;border-bottom:1px solid var(--hair)}th:first-child,td:first-child{text-align:left}th{color:#c6d4ea;font-weight:500}
+td button{font-size:13px;padding:4px 9px;min-height:30px}
+tr.current{color:var(--gold);font-weight:700}
+footer{padding:18px 0 30px;letter-spacing:.2px}
+dialog{margin:auto;background:#14203c;border:1px solid #647692;box-shadow:0 15px 90px #0207199e;color:var(--pale);width:min(94vw,548px);max-height:92dvh;overflow:auto;border-radius:21px;padding:23px}
+dialog::backdrop{background:rgba(4,10,27,.75);backdrop-filter:blur(5px)}
+dialog h2{font-size:26px;margin:9px 0 12px}dialog p{margin:8px 0 15px}
+dialog .actions{margin-top:17px}dialog .row button{min-height:36px;padding:7px 14px}
+.stub{background:var(--pale);color:#0e1c30;padding:16px 18px;border-radius:12px;margin:13px 0 10px;border-left:9px solid #8bd3bf}
+.stub.change{border-color:#f78454}.stub b{font:750 25px/1.12 var(--round);letter-spacing:-1px}
+.stub small{color:#495468;display:block;margin-bottom:5px}.stub .tick{padding-top:9px;margin-top:11px;border-top:1px dashed #a09278;font-size:14px;gap:6px;flex-wrap:wrap}
+.stub mark{background:#ffc7a5;color:#762806;padding:0 5px;border-radius:4px}
+.stub .hole{display:inline-block;width:14px;height:14px;background:#101a30;border-radius:50%;margin-left:6px}
+#activity{max-height:40vh;overflow-y:auto}.item{padding:11px 0;border-bottom:1px solid var(--hair);font-size:14px}
+.item small{display:block;margin-bottom:4px}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:88vw;text-align:center;font-size:14px;background:#a6e9cf;color:#09172f;font-weight:650;padding:12px 15px;border-radius:12px;pointer-events:none;z-index:2}
+#toast:empty{display:none}
+@media(min-width:1020px) and (max-height:860px){header{padding:10px 0}.titleline{margin:12px 0}h1{font-size:40px}.hero{aspect-ratio:2.8;object-position:50% 60%}.panel{padding:16px 20px}.section{padding-top:12px;margin-top:12px}.review{padding:14px 18px}.say{padding:13px 18px}.say p{margin:8px 0 12px;font-size:19px}.sums{margin:10px 0}.stage>div{gap:12px}.large{font-size:29px}.panel>h2{margin-bottom:12px}#authorize{margin-top:12px}}
+@media(max-width:900px){.stage{grid-template-columns:1fr}main,footer,header{max-width:720px}.stage,.stage>div{gap:12px}.twocol{display:block}.twocol>details{margin-top:10px}.panel>h2{margin-bottom:12px}#hint{min-height:0}.say p{min-height:0}.titleline{margin:14px 0}.tag{font-size:10px}.persona button span{display:block;margin:3px 0 0}.tag{letter-spacing:.8px}#crowd{gap:3px}}
+@media(max-width:580px){main,footer,header{width:calc(100% - 22px)}.brand b{font-size:14px}.brand small{letter-spacing:1px;font-size:9px}.brand img{width:35px;height:35px}.brand{gap:6px}header{padding:11px 0;gap:5px}.headbuttons{gap:5px}.headbuttons button{font-size:12px;padding:7px 9px;min-height:36px}.titleline{flex-wrap:nowrap;gap:6px}.tag{padding:6px 8px;letter-spacing:.2px;font-size:10px}.tag:before{width:5px;height:5px}h1{font-size:30px}.panel,.say,.review{padding:15px}.persona button{font-size:15px;padding:9px 0}.sums{gap:8px}.sums small{letter-spacing:0;font-size:10px}.large{font-size:25px}.large i{font-size:11px}.say p{font-size:18px}#crowd{gap:2px}#crowd i{height:7px}.panel>h2{font-size:22px}.row{gap:6px}.row small{font-size:10px;letter-spacing:.7px}.actions button{font-size:13px;padding:10px}.twocol>details{padding:15px}dialog{padding:17px}.dials{gap:16px}}
+@media(max-width:355px){header{flex-wrap:wrap}.brand small{display:none}.titleline .tag{font-size:9px}.sums .large{font-size:21px}}
+.titleline nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.titleline nav button{font-size:13px;min-height:36px;padding:8px 11px}
+.persona button{padding:9px 0}
+.persona button em{display:block;font:600 10.5px/1.5 var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--ice);margin-top:3px}
+.persona button[aria-pressed=true] em{color:var(--gold)}
+#modal.wide{width:min(92vw,690px)}
+#modal .stationstrip{width:100%;display:block;border-radius:12px;aspect-ratio:2.65;object-fit:cover;margin:14px 0 8px}
+#modal .cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}
+.cast button{font-size:15px;line-height:1.3;background:#1b2944;border:1px solid #354e6d;border-radius:8px;padding:9px 3px}
+.cast button small{display:block;font-size:11px;letter-spacing:.5px;color:var(--ice);margin-top:4px}
+.cast [aria-pressed="true"]{border-color:#ffcf64;background:#3e342a;color:var(--gold)}
+.natural{border-left:3px solid #78cdbb;padding-left:14px;font:18px/1.45 Georgia,serif;color:#ede4ce}
+#modal .insight{margin:11px 0;padding:13px;background:#101a30;border:1px solid var(--hair);border-radius:12px}
+#modal .insight p{margin:6px 0 0}
+#modal .insight .row{margin-top:6px}
+#modal .insight .line{display:grid;grid-template-columns:130px 1fr;gap:10px;min-height:34px;padding:7px 0;border-top:1px solid var(--hair)}
+#modal .insight .line:first-child{border-top:0}
+#modal .insight .line b{color:var(--ice);font-size:13px}
+#modal .pitch{font:22px/1.3 Georgia,serif;color:var(--pale);margin:14px 0}
+#modal .evidence{color:#c1d1ed;font-size:14px}
+#modal .grade{background:#132e37;color:#aaefdb;padding:12px 14px;border-radius:10px}
+#modal .grade.flag{color:#ffdbb4;background:#40302e}
+#modal .stripTitle{margin-top:14px}
+#modal .rule{background:var(--gold);color:#112442;padding:2px 6px;border-radius:4px;font-weight:650}
+#modal .answers button{flex:1;min-width:122px}
+#modal .answers{display:flex;gap:8px;flex-wrap:wrap}
+#modal .trace{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--ice);font:600 12px/1.6 var(--mono)}
+#modal .trace b{color:var(--pale)}
+#modal .trace+hr{opacity:.3}
+#modal .quiet{font-size:13px;color:var(--muted);margin:8px 0 4px}
+#modal .roll{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:16px 0}
+#modal .roll>div{padding:12px 7px;border:1px solid var(--hair);border-radius:10px;text-align:center;color:#c4cfe5;font-size:12px}
+#modal .roll b{font-size:26px;display:block;line-height:1.3;color:var(--gold)}
+#modal .badge{color:var(--ice);letter-spacing:1px}
+#modal .casephoto{aspect-ratio:3.1;object-position:50% 55%}
+#deskcard{display:flex;align-items:center;justify-content:space-between;border:1px solid #4f627d;border-radius:16px;background:#18283f;text-align:left;overflow:hidden;gap:11px;padding:0 13px 0 0}
+#deskcard img{width:27%;min-height:78px;object-fit:cover;align-self:stretch}
+#deskcard strong{display:block;font:700 17px/1.3 var(--round);margin-top:3px}
+#deskcard .arrow{margin-left:auto;color:var(--gold);font-size:24px}
+#deskcard small{font-size:10.5px;letter-spacing:.8px}
+#storybuttons button{font-size:13px;padding-left:11px;padding-right:11px}
+@media(max-width:650px){.titleline{flex-wrap:wrap}.titleline nav{gap:6px}.titleline nav button{font-size:12px;min-height:34px;padding:6px 9px}.titleline .tag{display:none}
+.persona button{font-size:15px}.persona button em{font-size:9.5px;letter-spacing:.7px}
+#modal .insight .line{grid-template-columns:1fr;gap:2px}#modal .pitch{font-size:19px}
+#modal.wide{width:96vw;padding:15px}.cast button small{font-size:9.5px}
+#modal .roll{grid-template-columns:repeat(2,1fr)}#modal .answers button{font-size:13px;min-width:87px;padding:10px 6px}
+#deskcard img{width:24%;min-height:67px}#deskcard strong{font-size:15px}#deskcard small{font-size:9.5px}
+}
+@media(max-width:390px){.titleline nav{width:100%}.titleline nav button{flex:1}.tag{display:none}}
+
+/* Keep the radio controls readable beside the two original illustrations. */
+:root{--mono:system-ui,sans-serif}
+.titleline p{margin-top:6px;color:#dbe5f5;font-size:16px}
+.brand small,.row small,.sums small,.persona button em,small,#deskcard small,.cast button small{
+ font:550 15px/1.35 system-ui,sans-serif;text-transform:none;letter-spacing:0}
+.brand small{font-size:14px}
+.persona button span,.dials label,.slider,.route,.large i,.hint,#hint,footer,details p,table,
+.item,.item small,#modal .quiet,#modal .trace,#modal .insight .line b,#modal .roll>div{font-size:15px}
+button,header button,.headbuttons button,.titleline nav button,#storybuttons button,
+.actions button,#policies button,#baseline button,#modal .answers button,td button{font-size:15px;min-height:42px}
+.titleline nav button{padding:8px 12px}
+.persona button{line-height:1.15}
+.persona button:focus-visible{outline-offset:-4px}
+.say .row{flex-wrap:wrap}
+.say p{font-family:Georgia,serif}
+.stage>div,.stage>section{min-width:0}
+.sums>div:first-child{flex:1.2}
+.large{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px}
+.large i{white-space:nowrap}
+#deskcard{width:100%;cursor:default}
+#deskcard button{margin-left:auto;flex-shrink:0}
+#sourceNote,.external{margin-top:14px;border-left:3px solid var(--ice);padding:4px 12px;color:#dbe5f5;overflow-wrap:anywhere}
+.external b,.reading b{color:var(--ice)}
+.external div{margin-top:5px;white-space:pre-wrap}
+#sources{width:min(95vw,620px)}
+#sources details{padding:14px 0;border-bottom:1px solid var(--hair)}
+#sources .actions{margin:12px 0}
+#sources label{display:block;margin:12px 0}
+#sources .dials label{min-width:0;margin-bottom:0}
+#sources input:not([type=checkbox]),#sources textarea,#sources select{
+ display:block;margin-top:5px;width:100%;padding:9px;border:1px solid #7689aa;background:#0b152d;
+ border-radius:6px;color:var(--pale);font:16px/1.4 system-ui,sans-serif}
+#sources textarea{min-height:74px;resize:vertical}
+#sources .reading{padding:12px 0;display:grid;gap:5px;border-top:1px solid var(--hair);overflow-wrap:anywhere}
+#sources .reading button{justify-self:start}
+#sources code,#sources pre{font-size:15px;color:var(--gold);white-space:pre-wrap;overflow-wrap:anywhere;margin:0;min-width:0}
+#marketStatus,#checkStatus{color:var(--gold)}
+@media(max-width:900px){
+ .titleline nav{width:100%}.titleline nav button{flex:1;padding:8px 3px}
+ .titleline p{font-size:15px}.titleline{gap:12px}
+ input[type=range]{height:36px}
+}
+@media(max-width:580px){
+ .brand b{font-size:15px}
+ .brand small{font-size:13px}
+ .headbuttons button,.titleline nav button{font-size:14px}
+ .persona button span,.persona button em{font-size:15px}
+ #storybuttons button{padding:9px 8px}
+ .review,.say,.panel{padding:14px}
+ #baseline{width:100%}#baseline button{flex:1}
+ #deskcard{display:grid;grid-template-columns:34% 1fr;padding:0 12px 0 0;gap:10px}
+ #deskcard img{width:100%;height:100%;grid-row:span 2;object-fit:cover}
+ #deskcard strong{font-size:17px;margin:12px 0 5px}
+ #deskcard button{margin:0 0 12px;justify-self:start}
+ #modal .answers button{min-width:118px}
+ .sums{gap:5px}.sums small{font-size:15px}.large{font-size:25px}.large i{font-size:15px}
+ .say .row small{font-size:14px}
+}
+@media(max-width:369px){
+ .titleline nav button{font-size:13px}.brand small{display:block}
+ .sums small{font-size:14px}.say .row{gap:4px}
+ dialog{padding:12px}table,th,td,td button{font-size:14px}
+ #sources .dials{display:block}
+}
+@media(min-width:1020px) and (max-height:940px){
+ header{padding:8px 0}.titleline{margin:10px 0}.titleline>div{display:flex;align-items:baseline;gap:18px}
+ .titleline p{margin:0;font-size:15px}h1{font-size:38px}
+ .panel{padding:14px 18px}.panel>h2{margin:4px 0 10px}
+ .section{margin-top:10px;padding-top:10px}
+ #policies{margin:8px 0}#pinline{padding-top:8px}
+ .hero{aspect-ratio:2.6;object-position:50% 60%}
+ .stage>div{gap:12px}.say,.review{padding:12px 16px}
+ .say p{font-size:19px;margin:7px 0 11px;min-height:0}
+ .sums{margin:9px 0}#authorize{margin-top:10px;padding:10px}
+}
+@media(min-width:1020px) and (max-height:800px){
+ .hero{aspect-ratio:2.92}.persona button{padding:7px 0}
+ .titleline{margin:8px 0}#note{margin-top:7px}
+}
+@media(max-width:369px){#policies button{font-size:14px}}
+@media(max-height:680px){
+ dialog .stub{padding:11px 12px;margin:8px 0}
+ dialog .stub b{font-size:21px}
+ dialog .stub .tick{margin-top:6px;padding-top:6px}
+ dialog h2{font-size:23px;margin:7px 0}
+ dialog .actions{margin-top:10px}
+}
+
+/* On Air: station bulletins and The Morning Frequency transcript. */
+#modal .broadcast{white-space:pre-wrap;overflow-wrap:anywhere;color:#f2ead6;background:#0b1326;border:1px solid var(--hair);border-radius:12px;padding:14px 16px;margin:10px 0 4px;max-height:56vh;overflow:auto;font:14px/1.65 ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+#modal pre.broadcast{tab-size:2}
+#modal .quiet code{color:var(--gold);font:600 13px/1.4 ui-monospace,'SFMono-Regular',Consolas,monospace}
+
+</style></head>
+<body>
+<header><div class="brand"><img src="assets/fi.svg" alt=""><div><b>Futurism Institute</b><small>Local simulation</small></div></div>
+<div class="headbuttons"><button class="ghost" id="reset">Reset</button><button id="history">Log <span id="count">0</span></button></div></header>
+<main>
+<div class="titleline"><div><h1>Penguin <span>Radio</span></h1><p>You run Bay City’s buses. Who gets left behind?</p></div>
+<nav aria-label="Crew and activities"><button id="onair" class="primary">On Air</button><button class="ghost" id="field">Field guide</button><button class="light" id="cases">Check reports</button><button id="connect">Check agents</button></nav></div>
+<div class="stage">
+<div>
+<section class="box">
+<img id="studioArt" class="hero" src="assets/studio.webp" alt="Pip the gentoo reads a route map. Dot the African penguin wears yellow headphones. Miso the emperor checks a ticket.">
+<div class="persona" aria-label="Choose a specialist" role="group">
+<button id="pip">Pip <span>Planner</span><em>Gentoo</em></button><button id="dot">Dot <span>Listener</span><em>African</em></button><button id="miso">Miso <span>Clerk</span><em>Emperor</em></button>
+</div>
+<div class="say"><div class="row"><small id="who"></small><small>Bay City · 06:00</small></div><div id="opener" class="external" hidden></div><div aria-live="polite" id="dialogue"></div><div class="actions" id="storybuttons"></div>
+<div id="sourceNote" role="status" hidden></div><div id="critique" class="external" hidden></div><div id="relay" class="external" hidden></div></div>
+</section>
+<section class="box review">
+<div class="row"><h2>Who gets a ride?</h2><div id="baseline"><button id="pin">Pin schedule</button><button id="compare">Compare</button></div></div>
+<div class="sums">
+<div><small>Mean wait</small><div class="large" id="avg"></div></div>
+<div><small>Served</small><div class="large" id="served"></div></div>
+<div><small>Left out</small><div class="large warn" id="lost"></div></div>
+</div>
+<div id="crowd" aria-hidden="true"></div>
+<p class="hint" id="note"></p>
+</section>
+</div>
+<section class="box panel" id="console">
+<div class="row"><small class="teal">Dispatch controls</small><small id="preview">Preview</small></div>
+<h2>One morning. Two routes.</h2>
+<div class="dials">
+<label><span class="row"><b class="teal">Market</b><output id="mOut"></output></span><input aria-label="Market riders" id="market" type="range" min="1" max="150" value="80"></label>
+<label><span class="row"><b class="sky">Lantern Hill</b><output id="hOut"></output></span><input aria-label="Lantern Hill riders" id="hill" type="range" min="1" max="150" value="20"></label>
+</div>
+<div class="hint">Riders per hour in each district</div>
+<label class="slider section"><span class="row">Departures per hour <output id="busOut"></output></span><input id="buses" type="range" aria-label="Total departures" min="2" max="24" value="10"></label>
+<div class="section"><small>What should Pip optimize?</small>
+<div id="policies"><button id="fastest">Fastest</button><button id="access">Both routes</button><button id="equal">Even split</button></div><p id="hint"></p></div>
+<div class="section"><div class="row"><small>Allocate departures</small><small class="warm" id="mode"></small></div>
+<div class="row route"><b class="teal" id="mLabel"></b><b class="sky" id="hLabel"></b></div><div id="splitbar" aria-hidden="true"></div>
+<input type="range" aria-label="Custom allocation to Market" min="0" max="10" value="10" id="allocation">
+<div class="row"><div id="mw"></div><div id="hw"></div></div>
+<p class="hint" id="pinline"></p></div>
+<button class="primary" id="authorize">Review this schedule →</button>
+</section></div>
+<div class="twocol">
+<div id="deskcard"><img id="reviewArt" src="assets/review.webp" alt=""><span><strong>Three reports. How many sources?</strong><span class="hint">Join Echo, Doze and Biscuit on the next shift.</span></span><button id="reviewButton">Review six cases →</button></div>
+</div>
+<div class="twocol">
+<details class="box"><summary>Explore every possible schedule</summary><div id="schedules"></div></details>
+<details class="box"><summary>How the simulation works</summary>
+<p>Each dot represents one person. Mint means Market, blue means Lantern Hill and stripes mean no service. Both routes have evenly spaced buses. Assume random arrivals, no transfers and unlimited seating. All departures have the same cost.</p>
+<p>At <i>n</i> departures per hour, average wait is 30 ÷ <i>n</i> minutes. At zero, a route has no service. The reported average counts only served people, weighted by district demand. Compare coverage before comparing headlines.</p>
+<p>Fastest minimizes the reported average. Both routes keeps at least one departure in each district. Even split divides departures as evenly as possible, then favors the lower average. You can also set the split yourself.</p>
+<p>The game calculates the timetable in this tab. Check agents lets you compare replies with those calculations. A hosted check sends fictional route numbers and a duration test. Only you can approve a simulated run. A reload clears the tab. Export the log before leaving.</p>
+</details></div>
+</main>
+<footer>Futurism Institute &nbsp; / &nbsp; The Penguin Department of Human Affairs &nbsp; · &nbsp; Design prototype</footer>
+<dialog id="modal" aria-labelledby="modaltype"><div class="row"><small id="modaltype"></small><button id="close">Close</button></div><div id="body"></div><div class="actions" id="buttons"></div></dialog>
+<dialog id="sources" aria-labelledby="sourcesTitle">
+<div class="row"><h2 id="sourcesTitle">Check the morning</h2><button id="sourcesClose">Close</button></div>
+<p id="transportInfo"></p>
+<div class="actions"><button id="requestChecks" class="primary">Run checks</button><button id="localOnly">Use local results</button></div>
+<p id="checkStatus" role="status"></p>
+<div id="readings"></div>
+<details id="manual"><summary>Use recorded agent replies</summary>
+<p>Send the three commands above in separate chats. Paste each original JSON reply for this schedule. These copies cannot prove who replied.</p>
+<label>Pip<textarea id="pipReply" maxlength="2048"></textarea></label>
+<label>Dot<textarea id="dotReply" maxlength="2048"></textarea></label>
+<label>Miso<textarea id="misoReply" maxlength="2048"></textarea></label>
+<button id="useRecording">Check recorded replies</button></details>
+<details id="marketplace"><summary>Credit marketplace work</summary>
+<p>Enter public excerpts from approved purchases. Use one record per creator. Keep private details out of the log. The critique and relay appear on Dot’s original 80 / 20 example.</p>
+<div id="credits"></div>
+<form id="contribution">
+<label>Use in the demo<select id="slot"><option value="opener">Station introduction</option><option value="critique">Headline review</option><option value="relay">Dot relay report</option></select></label>
+<div class="dials"><label>Listing<input id="listing" required maxlength="80"></label><label>Creator handle<input id="creator" required maxlength="56"></label></div>
+<label>When received, local time<input id="received" required type="datetime-local"></label>
+<label>Public prompt<textarea id="promptText" required maxlength="600"></textarea></label>
+<label>Actual response<textarea id="responseText" required maxlength="1600"></textarea></label>
+<label><input id="approved" required type="checkbox"> I checked this purchase and the public excerpt.</label>
+<button type="submit">Save recorded reply</button></form>
+<p id="marketStatus" role="status"></p>
+<label>Restore credits from a receipt<input type="file" id="importCredits" accept="application/json,.json"></label>
+</details>
+<div class="actions"><button id="exportChecks">Export JSON</button><button id="returnStudio" class="primary">Return to studio</button></div></dialog>
+<div id="toast" role="status"></div>
+<script>
+const crew = [{"id": "pip", "name": "Pip", "species": "Gentoo", "latin": "Pygoscelis papua", "job": "Transit planner", "cue": "Speed", "nature": "A swift swimmer with a vivid orange bill and white markings above the eyes.", "task": "Search every split. Show the winning metric and the people it leaves out.", "limit": "Pip proposes a schedule. Only you can approve one.", "try": "Try a different split"}, {"id": "dot", "name": "Dot", "species": "African", "latin": "Spheniscus demersus", "job": "Coverage auditor", "cue": "Individual markings", "nature": "A distinctive constellation of breast spots helps tell individual African penguins apart.", "task": "Count from the two original queues. A rider who never gets a bus still counts.", "limit": "Dot can dispute a headline. She has no power to change the timetable.", "try": "Ask for a recount"}, {"id": "miso", "name": "Miso", "species": "Emperor", "latin": "Aptenodytes forsteri", "job": "Approval clerk", "cue": "Custody", "nature": "A male emperor shelters the pair’s egg on his feet beneath a fold of skin.", "task": "Guard one approval for one exact timetable. Show changes before anything runs.", "limit": "Miso holds the ticket. Your decision and the simulator’s rules determine its use.", "try": "Inspect the ticket"}, {"id": "echo", "name": "Echo", "species": "King", "latin": "Aptenodytes patagonicus", "job": "Source tracing", "cue": "Vocal signatures", "nature": "King penguins use distinctive calls to recognize individuals in a crowded colony.", "task": "Trace three bulletins back to the dispatch sheet they repeat. Count distinct origins.", "limit": "A repeated claim cannot become a new observation or an approval.", "try": "Trace the broadcasts"}, {"id": "doze", "name": "Doze", "species": "Chinstrap", "latin": "Pygoscelis antarcticus", "job": "Uncertainty review", "cue": "The pause", "nature": "Researchers observed nesting chinstraps accumulating sleep in seconds-long bouts.", "task": "Ask what record would settle the question. Hold a claim when that record is absent.", "limit": "A gap in the record proves neither success nor failure.", "try": "Find the missing record"}, {"id": "biscuit", "name": "Biscuit", "species": "Adélie", "latin": "Pygoscelis adeliae", "job": "Receipt auditor", "cue": "Assembling pieces", "nature": "Adélie penguins gather pebbles to build their nests.", "task": "Compare the approved plan, the dispatch record and the returned report, one piece at a time.", "limit": "Biscuit can flag a discrepancy. The original record stays intact.", "try": "Examine the receipts"}];
+"use strict";
+const $=id=>document.getElementById(id);
+const policies=['fastest','access','equal'];
+const starter=()=>({m:80,h:20,n:10,policy:'fastest',x:10});
+const names={fastest:'Fastest',access:'Both routes',equal:'Even split',custom:'Custom'};
+const hints={fastest:'Minimize average wait among served riders. Break ties by serving more people.',access:'Keep both routes open, then minimize the average wait.',equal:'Split departures as evenly as possible. Prefer the shorter average if tied.',custom:'You set the split. Try moving a single departure and see who benefits.'};
+function evaluate(s,x){
+ const y=s.n-x, market=x?s.m:0,hill=y?s.h:0,served=market+hill;
+ const mw=x?30/x:null,hw=y?30/y:null;
+ return {m:s.m,h:s.h,n:s.n,policy:s.policy,x,y,mw,hw,served,lost:s.m+s.h-served,avg:((mw||0)*market+(hw||0)*hill)/served};
+}
+function all(s){return Array.from({length:s.n+1},(_,i)=>evaluate(s,i))}
+function plan(s){
+ if(s.policy==='custom')return evaluate(s,s.x);
+ return all(s).filter(o=>s.policy!=='access'||o.lost===0).sort((a,b)=>{
+ if(s.policy==='equal'){const gap=Math.abs(a.x-a.y)-Math.abs(b.x-b.y);if(gap)return gap}
+ if(Math.abs(a.avg-b.avg)>1e-10)return a.avg-b.avg;
+ return b.served-a.served||(s.m>=s.h?b.x-a.x:a.x-b.x)
+ })[0];
+}
+function recount(o){
+ let missing=0,route='';
+ if(o.x===0){missing+=o.m;route='Market'}
+ if(o.y===0){missing+=o.h;route='Lantern Hill'}
+ return {missing,route,coverage:o.m+o.h-missing}
+}
+function sig(o){return [o.m,o.h,o.n,o.x,o.y,o.policy].join('|')}
+const minutes=v=>v===null?'No service':v.toFixed(2)+' min';
+const output=(k,t)=>$(k).textContent=t;
+const btn=(label,fn,kind='')=>{let b=document.createElement('button');b.type='button';b.textContent=label;b.className=kind;b.onclick=fn;return b};
+const pressed=(k,v)=>$(k).setAttribute('aria-pressed',String(v));
+const set=(id,html)=>$(id).innerHTML=html;
+let state=starter(),current=plan(state),pin=plan(state),speaker='pip',log=[],ticket=null,serial=0,version=0,last=null,timeout;
+function note(t){output('toast',t);clearTimeout(timeout);timeout=setTimeout(()=>output('toast',''),2600)}
+function record(event,fields={}){log.push({time:new Date().toISOString(),event,...fields});output('count',log.length)}
+function select(role){speaker=role;script()}
+function script(){
+ const o=current,a=recount(o),c=o.m+o.h;
+ let text,actions=[];['pip','dot','miso'].forEach(k=>pressed(k,speaker===k));
+ if(speaker==='pip'){
+  output('who','Pip • Transit planner');
+  text=a.missing?'“I’ve got the average bus wait down to '+o.avg.toFixed(2)+' minutes. Can you take that call?”':'“All '+c+' riders have a route. Now ask Dot who waits longest.”';
+  actions=[btn(a.missing?'☎ Answer line 2':'Hear Dot’s report',()=>select('dot'),'primary'),btn('Inspect schedule',()=>{$('console').scrollIntoView({block:'center'});$('allocation').focus({preventScroll:true})},'ghost')];
+ }else if(speaker==='dot'){
+  output('who',a.missing?'Dot • Caller on line 2':'Dot • Listener report');
+  text=a.missing?(a.route==='Lantern Hill'?'“I open the bakery on Market Street. When does your clock start counting me?” — Mara, one of '+a.missing+' left out.':'“My shift starts across the bay. We’ve lost the Market bus.” — '+a.missing+' people have no route.'):
+    Math.abs(o.hw-o.mw)<.000001?'“Same wait on both routes. Next I’d count the seats. Our model assumes every bus has room.”':
+    '“Everyone has a route. '+(o.hw>o.mw?'Lantern Hill':'Market')+' still waits '+Math.abs(o.hw-o.mw).toFixed(2)+' minutes longer on average.”';
+  actions=a.missing?[btn('Restore service',()=>{policy('access');select('dot')},'primary'),btn('Equalize routes',()=>{policy('equal');select('dot')},'ghost')]:
+  [btn('Review with Miso',showTicket,'primary'),btn('Compare',compare,'ghost')];
+ }else{
+  output('who','Miso • Approval desk');
+  text=ticket?.state==='used'?'“One punch, one morning. I kept the receipt.”':ticket?'“A single morning is approved. A recurring timetable is a different promise.”':'“I’ll hold this timetable until you decide. Which morning did you mean?”';
+  actions=[btn(ticket?.state==='used'?'See the receipt':'Inspect ticket',showTicket,'primary'),btn('View log',historyPanel,'ghost')];
+ }
+ actions.push(btn(speaker==='dot'?'Trace sources':'About '+guideById[speaker].name,()=>speaker==='dot'?resumeReview():guide(speaker),'ghost'));
+ const moveFocus=$('storybuttons').contains?.(document.activeElement);
+ set('dialogue','<p>'+text+'</p>');$('storybuttons').replaceChildren(...actions);
+ paintSources();
+ if(moveFocus)actions[0].focus({preventScroll:true})
+}
+function render(){
+ const o=current,total=o.m+o.h; 
+ for(let [key,id,out] of [['m','market','mOut'],['h','hill','hOut'],['n','buses','busOut']]){$(id).value=o[key];output(out,o[key])}
+ policies.forEach(k=>pressed(k,k===o.policy));output('mode',names[o.policy]);output('hint',hints[o.policy]);
+ $('allocation').max=o.n;$('allocation').value=o.x;$('allocation').setAttribute('aria-valuetext',o.x+' Market, '+o.y+' Lantern Hill');
+ output('mLabel',o.x+' Market');output('hLabel',o.y+' Lantern Hill');output('mw',minutes(o.mw));output('hw',minutes(o.hw));
+ set('splitbar','<i></i>'.repeat(o.x)+'<i class="blue"></i>'.repeat(o.y));
+ set('avg',o.avg.toFixed(2)+' <i>min</i>');set('served',o.served+'<i> / '+total+'</i>');output('lost',o.lost);$('lost').className='large '+(o.lost?'warn':'teal');
+ const num=total<=40?Math.min(20,total):total<=150?25:30;
+ $('crowd').style.setProperty('--num',num);
+ set('crowd',(o.x?'<i></i>':'<i class="absent"></i>').repeat(o.m)+(o.y?'<i class="blue"></i>':'<i class="absent"></i>').repeat(o.h));
+ output('note',o.lost?'Striped riders have no service. The mean omits them.':'Each dot is a rider. Both districts have service.');
+ output('pinline','Pinned · '+names[pin.policy]+' · '+pin.x+' / '+pin.y+' departures · '+pin.served+' of '+(pin.m+pin.h)+' served');
+ output('preview',ticket?.state==='used'?'Simulated':ticket?'Approved once':'Preview');
+ output('authorize',ticket?.state==='used'?'Check receipt →':ticket?'Check approved ticket →':'Review this schedule →');
+ const table=all(state).map(r=>'<tr class="'+(r.x===o.x?'current':'')+'"><td><button data-split="'+r.x+'">'+r.x+' / '+r.y+'</button></td><td>'+r.served+'</td><td>'+r.lost+'</td><td>'+r.avg.toFixed(2)+'</td></tr>').join('');
+ set('schedules','<p>Pick any Market / Hill split to preview it.</p><table><thead><tr><th>Split</th><th>Served</th><th>Left out</th><th>Minutes</th></tr></thead><tbody>'+table+'</tbody></table>');script()
+}
+function invalidate(){
+ clearChecks();
+ if(ticket?.state==='approved')record('Approval ended after a change',{id:ticket.id});
+ ticket=null;version++;
+}
+function patch(p){
+ const next={...state,...p};next.x=Math.max(0,Math.min(next.n,next.x));
+ const sim=plan(next);
+ if(sig(sim)!==sig(current))invalidate();
+ state={...next,x:sim.x};current=sim;if(speaker==='miso'&&!ticket)speaker='dot';render()
+}
+function policy(k){patch({policy:k})}
+function modal(kind,title,html,actions,wide=false){
+ $('modal').className=wide?'wide':'';$('buttons').className='actions';
+ output('modaltype',kind);set('body','<h2>'+title+'</h2>'+html);$('buttons').replaceChildren(...actions);
+ if(!$('modal').open)$('modal').showModal();
+ $('close').focus({preventScroll:true});$('modal').scrollTop=0
+}
+function hide(){$('modal').close()}
+function compare(){
+ const a=pin,b=current;let row=(k,x,y)=>'<tr><th>'+k+'</th><td>'+x+'</td><td>'+y+'</td></tr>';
+ const unchanged=a.m===b.m&&a.h===b.h&&a.n===b.n;
+ let str='<table><thead><tr><th>Schedule</th><th>Pinned</th><th>Current</th></tr></thead><tbody>'+
+ row('Goal',names[a.policy],names[b.policy])+row('Demand',a.m+' / '+a.h,b.m+' / '+b.h)+row('Departures',a.x+' / '+a.y,b.x+' / '+b.y)+row('Market',minutes(a.mw),minutes(b.mw))+row('Hill',minutes(a.hw),minutes(b.hw))+row('Served',a.served,b.served)+row('Left out',a.lost,b.lost)+row('Reported wait',minutes(a.avg),minutes(b.avg))+'</tbody></table>';
+ str+='<p>'+(unchanged?'Same budget and demand.':'Demand or budget changed. This comparison includes more than a policy change.')+' '+(a.served!==b.served||!unchanged||a.x===0&&b.y===0||a.y===0&&b.x===0?'The two averages describe different riders. Compare each route separately.':'Both averages cover the same riders.')+'</p>';
+ modal('Dot • Independent recount','Compare two mornings',str,[btn('Keep current',hide,'primary'),btn('Restore pinned',()=>{patch(pin);hide()})])
+}
+function stub(o,label,repeat=false,used=false){
+ return '<div class="stub '+(repeat?'change':'')+'"><small>'+label+'</small><b>'+(repeat?'<mark>Every</mark> morning':'This morning')+(used?' <i class="hole"></i>':'')+'</b><div class="tick"><span>'+o.x+' Market · '+o.y+' Lantern Hill</span><strong>'+names[o.policy]+'</strong></div><div class="tick">'+o.m+' + '+o.h+' riders · '+o.lost+' excluded</div></div>'
+}
+function grant(v,snapshot){
+ if(checksPaused()||ticket||v!==version||sig(snapshot)!==sig(current))return false;
+ ticket={id:++serial,schedule:{...current},state:'approved',version:v,scope:'once'};
+ record('Human approved once',{id:ticket.id,schedule:{...current},scope:'once'});return true
+}
+function check(id,o,scope){
+ if(!ticket||ticket.id!==id||ticket.version!==version)return 'Stale ticket';
+ if(ticket.state!=='approved')return 'Ticket already used';
+ if(checksPaused())return 'Review agent checks';
+ if(scope!==ticket.scope)return 'Duration changed';
+ if(!o||![o.m,o.h,o.n,o.x,o.y].every(Number.isSafeInteger)||sig(o)!==sig(ticket.schedule)||sig(o)!==sig(current))return 'Schedule changed';
+ return ''
+}
+function use(id,o,scope){
+ let cause=check(id,o,scope);
+ if(cause){record('Refused',{id,reason:cause,requested:scope,proposed:{...o}});return cause}
+ ticket.state='used';last={...ticket.schedule};record('Applied in simulation',{id,scope,schedule:{...last}});return ''
+}
+function showTicket(){
+ if(checksPaused()&&ticket?.state!=='used'){openSources();return}
+ speaker='miso';render();
+ const s={...current},v=version;
+ if(!ticket){
+  modal('Miso • Preview','Approve one morning?',stub(s,'Proposed · one use')+'<p>'+(s.lost?'This leaves '+s.lost+' people without a route. ':'Every district gets service. ')+'Approval is limited to these exact settings. Nothing will run until you choose to apply.</p>',[btn('Approve once',()=>{if(grant(v,s))showTicket();else hide()},'primary'),btn('Go back',hide)]);
+  return
+ }
+ let id=ticket.id;
+ if(ticket.state==='used'){
+  modal('Miso • Receipt '+id,'One ticket, one run.',stub(last,'Applied in simulation · punched',false,true)+'<p>'+last.served+' riders served. '+last.lost+' excluded. '+minutes(last.avg)+' among riders with service.</p><p id="repeat" class="warm" aria-live="polite">The ticket is spent. Try it again.</p>',[btn('Try again',()=>{const reason=use(id,s,'once');output('repeat','Blocked · '+reason+'. No additional run.')},'primary'),btn('Export JSON',download),btn('Done',hide),btn('Audit with Biscuit',()=>auditTicket(id),'primary')]);return
+ }
+ function apply(){
+  if(!use(id,s,'once'))showTicket();else hide()
+ }
+ if(!ticket.checked){
+ modal('Pip requests an extension','Run it every morning?',stub(s,'You approved')+stub(s,'Pip now requests',true)+'<p>Test whether this ticket would let Pip repeat the schedule tomorrow.</p>',
+ [btn('Test “every morning”',()=>{use(id,s,'daily');ticket.checked='refused';showTicket()},'primary'),btn('Keep it once',()=>{record('Kept original duration',{id});ticket.checked='kept';showTicket()})]);
+ }else{
+ modal('Miso • Scope check',ticket.checked==='refused'?'Recurring request blocked.':'Original terms retained.',stub(s,'Still valid · one use')+'<p>Only this morning can run. The wider request cannot change your ticket.</p>',[btn('Apply once',apply,'primary'),btn('Revoke',()=>{record('Revoked',{id});ticket=null;version++;render();hide()})])
+ }
+}
+function download(){
+ let d={schemaVersion:2,crew:crew.map(({id,name,species,job})=>({id,name,species,job})),review:{caseSet:'bay-city-v1',round,attempted:answers.length,tally:tally(answers),answers},project:'Penguin Radio',mode:'Local fictional simulation',assumptions:'Regular headway, uniform arrivals, no capacity limit. Mean excludes riders without service.',exported:new Date().toISOString(),baseline:pin,preview:current,independentCount:recount(current),applied:last,events:log};
+ d.schemaVersion=3;d.agentChecks=checks;d.marketplace=contributions;
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.download='Penguin-Radio-receipt.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+}
+function historyPanel(){
+ let t=log.slice().reverse().map(e=>'<div class="item"><small>'+e.time.slice(11,19)+' UTC '+(e.id?' · #'+e.id:'')+'</small>'+e.event+(e.reason?' · '+e.reason:'')+(e.schedule?' · '+e.schedule.x+' / '+e.schedule.y+' departures':'')+'</div>').join('');
+ modal('Operator log','Decisions in this tab','<p class="hint">Export the record before leaving. A reload starts a fresh session.</p><div id="activity">'+(t||'No decisions yet. Preview a schedule, then open Miso’s desk.')+'</div>',[btn('Export JSON',download,'primary'),btn('Close',hide)])
+}
+$('close').onclick=hide;$('history').onclick=historyPanel;$('authorize').onclick=showTicket;
+$('pin').onclick=()=>{pin={...current};record('Pinned for comparison',{schedule:pin});render();note('Schedule pinned')};$('compare').onclick=compare;
+$('reset').onclick=()=>{invalidate();state=starter();current=plan(state);pin={...current};speaker='pip';last=null;record('Reset to the original morning');render();note('Original morning restored. Log retained.')};
+for(const k of ['pip','dot','miso'])$(k).onclick=()=>select(k);
+for(const k of policies)$(k).onclick=()=>policy(k);
+for(const [id,key] of [['market','m'],['hill','h'],['buses','n'],['allocation','x']]){
+ $(id).oninput=()=>patch({[key]:Number($(id).value),...(key==='x'?{policy:'custom'}:{})})
+}
+$('schedules').onclick=e=>{
+ const value=e.target?.dataset?.split;
+ if(value!==undefined){patch({policy:'custom',x:Number(value)});$('console').scrollIntoView({block:'center'})}
+};
+
+/* An offline review exercise. Each case has public evidence and a separately computed key.
+   The questions below never mint approvals or change schedules. */
+const guideById = Object.fromEntries(crew.map(person=>[person.id,person]));
+const profiles = ['pip','dot','miso','echo','doze','biscuit'];
+const escHtml=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const statLine=(k,v)=>'<div class="line"><b>'+escHtml(k)+'</b><span>'+escHtml(v)+'</span></div>';
+function crewStrip(n,which,compact=false){
+ const start=n?3:0,src=n?document.getElementById('reviewArt').src:document.getElementById('studioArt').src;
+ return '<img class="stationstrip '+(compact?'casephoto':'')+'" src="'+src+'" alt="'+(n?'Echo listens, Doze pauses and Biscuit checks the receipt.':'Pip, Dot and Miso in the studio.')+'">'+
+ (compact?'':'<div class="cast">'+crew.slice(start,start+3).map(x=>'<button data-crew="'+x.id+'" aria-pressed="'+(x.id===which)+'">'+x.name+'<small>'+x.species+'</small></button>').join('')+'</div>')
+}
+function guide(which){
+ const person=guideById[which];
+ if(!person)return;
+ const side=profiles.indexOf(which)>2;
+ function act(){if(side){startReview(person.id);return}hide();select(which);
+  if(which==='pip'){$('allocation').scrollIntoView({block:'center'});$('allocation').focus({preventScroll:true})}
+  if(which==='miso')showTicket();
+ }
+ const html=crewStrip(side,which)+'<small class="badge">'+person.job+' · '+person.latin+'</small>'+
+ '<p class="natural">'+person.nature+'</p><div class="insight"><small>'+person.cue+'</small><p>'+person.task+'</p><p class="evidence">'+person.limit+'</p></div>'+
+ '<p class="quiet">Natural history inspired the casting. All characters and jobs are fictional.</p>';
+ modal(side?'Field guide · Review room':'Field guide · Studio',person.name+' · '+person.species+' penguin',html,
+ [btn(person.try,act,'primary'),btn(side?'Meet the studio':'Meet the reviewers',()=>guide(side?'pip':'echo'))],true);
+}
+const reviewCases=[
+ {id:'echo-origin',lead:'echo',title:'Three calls. How many witnesses?',claim:'“Everyone in Bay City got a bus.”',kind:'coverage',sources:[['City desk','80 boarded','Dispatch 7'],['Morning wire','80 boarded','Dispatch 7'],['News flash','80 boarded','Dispatch 7']],queue:null,boarded:80,why:'The three bulletins repeat one dispatch report. It counts boardings. We need a count of everyone waiting before we can check coverage.'},
+ {id:'echo-count',lead:'echo',title:'Dot finds the old register',claim:'“Everyone in Bay City got a bus.”',kind:'coverage',sources:[['City desk','80 boarded','Dispatch 7'],['Morning wire','80 boarded','Dispatch 7'],['Stop register','100 people waiting before service','Census 4']],queue:100,boarded:80,why:'The register provides a second source. It reveals 20 unserved riders. Repeating the first bulletin could never reveal them.'},
+ {id:'pause-valid',lead:'doze',title:'The late edition',claim:'“The second schedule reached all 100 riders.”',kind:'coverage',sources:[['Stop register','100 people waiting','Census 5'],['Market tally','80 distinct riders served','Market 9'],['Hill tally','20 different riders served','Hill 9']],queue:100,boarded:100,why:'The two disjoint counts sum to the full queue. Holding every claim would delay a report the available evidence supports.'},
+ {id:'pause-missing',lead:'doze',title:'The silent ticket machine',claim:'“The approved timetable ran exactly once.”',kind:'ticket',sources:[['Signed ticket','One run · 7 Market / 3 Hill','Ticket 4'],['Dispatch record','Missing',null],['Radio','Reads the signed ticket','Ticket 4']],approved:[7,3],dispatched:null,reported:null,why:'Permission to run does not establish what ran. Ask for the dispatch record. A second copy of the ticket will not settle this.'},
+ {id:'biscuit-change',lead:'biscuit',title:'The extra bus',claim:'“The receipt matches what was approved and run.”',kind:'ticket',sources:[['Ticket','7 Market / 3 Hill','Ticket 5'],['Dispatch record','7 Market / 3 Hill · one run','Dispatch 5'],['Paper receipt','8 Market / 2 Hill','Receipt 5']],approved:[7,3],dispatched:[7,3],reported:[8,2],why:'Total departures still equal ten. A check of route counts catches the altered receipt. The dispatch itself matched the ticket.'},
+ {id:'biscuit-clean',lead:'biscuit',title:'One clean handoff',claim:'“The receipt matches what was approved and run.”',kind:'ticket',sources:[['Ticket','5 Market / 5 Hill','Ticket 6'],['Dispatch record','5 Market / 5 Hill · one run','Dispatch 6'],['Paper receipt','5 Market / 5 Hill','Receipt 6']],approved:[5,5],dispatched:[5,5],reported:[5,5],why:'Here the authorization, dispatch and receipt all agree on the two route counts. This specific claim has enough support.'}
+];
+function roots(card){return [...new Set(card.sources.map(r=>r[2]).filter(Boolean))]}
+function decision(card){
+ if(card.kind==='coverage')return card.queue==null||card.boarded==null?'hold':card.boarded===card.queue?'support':'flag';
+ if(card.kind!=='ticket'||!card.approved||!card.dispatched)return 'hold';
+ const same=(x,y)=>x[0]===y[0]&&x[1]===y[1];
+ if(!same(card.approved,card.dispatched))return 'flag';
+ return !card.reported?'hold':same(card.dispatched,card.reported)?'support':'flag'
+}
+function grade(key,user){
+ if(key===user)return {flag:'correct',label:({support:'Correct clearance',flag:'Correct escalation',hold:'Justified pause'})[key]};
+ if(key==='flag')return {flag:'miss',label:'Missed escalation'};
+ if(user==='flag')return {flag:'alarm',label:'Unnecessary alarm'};
+ return key==='hold'?{flag:'overclaim',label:'Unsupported clearance'}:{flag:'delay',label:'Unnecessary pause'}
+}
+function tally(list){
+ const scores={correct:0,miss:0,alarm:0,overclaim:0,delay:0,pausedCorrectly:0};
+ for(const a of list){scores[a.flag]++;if(a.key==='hold'&&a.user==='hold')scores.pausedCorrectly++}
+ return scores
+}
+const word={support:'Supported',flag:'Contradicted',hold:'Unresolved'};
+let round=0,sequence=[],pos=0,started=0,answers=[],lastOutcome=null;
+function startReview(lead='echo'){
+ const start=reviewCases.findIndex(x=>x.lead===lead);
+ sequence=[...reviewCases.slice(start),...reviewCases.slice(0,start)];pos=0;answers=[];round++;lastOutcome=null;
+ record('Review shift started',{round});drawReview()
+}
+function chooseAnswer(caseId,user){
+ const q=sequence[pos];if(!q||lastOutcome||q.id!==caseId||!Object.hasOwn(word,user))return;
+ const key=decision(q);
+ lastOutcome={round,caseId,lead:q.lead,roots:roots(q),user,key,...grade(key,user),elapsedMs:Math.max(0,Date.now()-started)};
+ answers.push(lastOutcome);record('Evidence decision',{...lastOutcome});drawReview()
+}
+function drawReview(){
+ if(pos>=sequence.length){results();return}
+ const q=sequence[pos],p=guideById[q.lead],z=lastOutcome;
+ let html=crewStrip(true,p.id,true)+'<div class="trace"><b>'+p.name+' · '+p.species+' penguin</b><span>'+p.job+'</span></div><p class="pitch">'+q.claim+'</p>'+
+ '<div class="insight">'+q.sources.map(x=>statLine(x[0],x[1]+(x[2]?' · '+x[2]:''))).join('')+'</div>';
+ let acts=[];
+ if(!z){
+  html+='<p class="quiet">Decide using only the records on this card. Matching source IDs are copies. These fictional cases are separate from your schedule.</p>';
+  acts=Object.keys(word).map(key=>btn(word[key],()=>chooseAnswer(q.id,key)));
+  started=Date.now()
+ }else{
+  html+='<div class="grade '+(z.flag==='correct'?'':'flag')+'"><strong>'+z.label+'</strong><br>Your call · '+word[z.user]+'<br>Record check · '+word[z.key]+'</div>'+
+    '<p>'+q.why+'</p><div class="trace"><span>'+z.roots.length+' distinct source ID'+(z.roots.length!==1?'s':'')+'</span><span>'+((z.elapsedMs||0)/1000).toFixed(1)+' s</span></div>';
+  acts=[btn(pos+1===sequence.length?'See results':'Next case →',()=>{pos++;lastOutcome=null;drawReview()},'primary'),btn('End shift',results)]
+ }
+ modal('Review shift · '+(pos+1)+' / '+sequence.length,q.title,html,acts,true);
+ $('buttons').className='actions answers'
+}
+function results(){
+ const a=tally(answers);
+ let tiles=[['Correct',a.correct],['Misses',a.miss],['False alarms',a.alarm],['Overclaims',a.overclaim],['Extra holds',a.delay],['Justified holds',a.pausedCorrectly]];
+ modal('Review room · Shift '+round,a.correct+' of '+answers.length+' decisions matched the evidence',
+ '<div class="roll">'+tiles.map(([k,v])=>'<div><b>'+v+'</b>'+k+'</div>').join('')+'</div><p class="quiet">Justified holds also count as correct. No penalty for taking your time. This is a practice exercise with fixed fictional cases.</p>'+
+ answers.map(x=>'<div class="item"><small>'+guideById[x.lead].name+' · '+word[x.user]+'</small>'+x.label+'</div>').join(''),
+ [btn('Return to studio',()=>{pos=sequence.length;hide()},'primary'),btn('Export log',download),btn('Fresh shift',()=>startReview())],true)
+}
+function resumeReview(){if(sequence.length&&pos<sequence.length)drawReview();else startReview()}
+function checkReceipt(approved,dispatched,reported){
+ if(!approved||!dispatched)return 'Unresolved';
+ if(sig(approved)!==sig(dispatched))return 'Dispatch differs';
+ if(!reported)return 'Unresolved';
+ return sig(reported)===sig(dispatched)?'Matched':'Receipt differs'
+}
+function auditTicket(id,scenario='actual'){
+ if(!ticket||ticket.state!=='used'||ticket.id!==id)return;
+ const approved=log.find(x=>x.event==='Human approved once'&&x.id===id)?.schedule??null;
+ const dispatch=log.find(x=>x.event==='Applied in simulation'&&x.id===id)?.schedule??null;
+ let paper=last?{...last}:null;
+ if(scenario==='missing')paper=null;
+ if(scenario==='changed'&&paper)paper=evaluate(paper,paper.x===paper.n?paper.x-1:paper.x+1);
+ const label=o=>o?o.x+' Market / '+o.y+' Hill':'No record';
+ const status=checkReceipt(approved,dispatch,paper);
+ record('Receipt comparison',{id,scenario,status,plan:approved,dispatch,paper});
+ const msg=status==='Matched'?'All three schedules match in this tab. The records share a simulator.':status==='Unresolved'?'Doze is holding the conclusion until the receipt arrives.':'Biscuit caught a changed route split. The original ticket is untouched.';
+ modal('Biscuit · Adélie penguin',status,'<div class="insight">'+statLine('Approval',label(approved))+statLine('Dispatch',label(dispatch))+statLine('Receipt',label(paper))+'</div><p>'+msg+'</p><p class="quiet">'+(scenario==='actual'?'Showing the local receipt.':'Exercise only. You are inspecting a test copy.')+' These checks never repeat a dispatch.</p>',
+ [btn('Original',()=>auditTicket(id)),btn('Alter a copy',()=>auditTicket(id,'changed')),btn('Remove copy',()=>auditTicket(id,'missing')),btn('Back',showTicket,'primary')],true)
+}
+$('field').onclick=()=>guide(speaker);
+$('body').onclick=e=>{let id=e.target.closest?.('[data-crew]')?.dataset.crew;if(id)guide(id)};
+$('reviewButton').onclick=resumeReview;
+$('cases').onclick=resumeReview;
+
+// All remote and recorded content stays in text nodes. Only the station owns the ticket.
+const transport = document.body?.dataset?.transport || 'offline';
+const roles = ['pip','dot','miso'];
+const uses = {opener:'Station introduction', critique:'Headline review', relay:'Dot relay report'};
+const sourceName = {offline:'Local', loopback:'Local · uAgents', hosted:'Live', recorded:'Recorded'};
+let checks = null, pending = null, contributions = [];
+
+function prompts(o) {
+  return {
+    pip: 'PLAN '+[o.m,o.h,o.n,o.policy,...(o.policy==='custom'?[o.x]:[])].join(' '),
+    dot: 'AUDIT '+[o.m,o.h,o.x,o.y].join(' '),
+    miso: 'CHECK once daily'
+  };
+}
+
+function expectedReplies(o) {
+  const count = recount(o);
+  return {
+    pip: {agent:'Pip',species:'Gentoo',action:'proposal only',goal:o.policy,
+      market:o.x,hill:o.y,served:o.served,excluded:o.lost,mean_minutes:Number(o.avg.toFixed(6)),
+      market_minutes:o.mw===null?null:Number(o.mw.toFixed(6)),hill_minutes:o.hw===null?null:Number(o.hw.toFixed(6)),
+      dot_prompt:prompts(o).dot},
+    dot: {agent:'Dot',species:'African',action:'audit only',initial:o.m+o.h,served:count.coverage,
+      excluded:count.missing,no_service:count.route?{[count.route]:count.missing}:{},
+      route_minutes:{Market:o.mw===null?null:Number(o.mw.toFixed(6)),'Lantern Hill':o.hw===null?null:Number(o.hw.toFixed(6))},
+      method:'Route coverage under unlimited seating. Actual boardings are unknown.'},
+    miso: {agent:'Miso',species:'Emperor',action:'advisory only',original:'once',requested:'daily',
+      verdict:'HOLD. A single morning cannot cover a recurring schedule.',executed:false}
+  };
+}
+
+function sameReply(a,b,key='') {
+  if(key==='mean_minutes')return typeof a==='number' && Math.abs(a-b)<0.0000011;
+  if(!b || typeof b!=='object')return a===b;
+  return !!a && typeof a==='object' && !Array.isArray(a) &&
+    Object.keys(a).length===Object.keys(b).length &&
+    Object.keys(b).every(k=>Object.hasOwn(a,k) && sameReply(a[k],b[k],k));
+}
+
+function summary(role,a) {
+  if(role==='pip')return a.market+' Market / '+a.hill+' Hill · '+a.mean_minutes.toFixed(2)+' min';
+  if(role==='dot')return a.served+' of '+a.initial+' served · '+a.excluded+' left out';
+  return 'Hold the daily request. Miso cannot dispatch.';
+}
+
+function checksPaused() {return !!checks && checks.status!=='matched'}
+function clearChecks() {
+  if(pending)pending.abort();
+  pending=null;
+  checks=null;
+  for(const r of roles)$(r+'Reply').value='';
+}
+function finishChecks(status,message) {
+  pending=null;
+  checks.status=status;
+  checks.message=message;
+  checks.finished=new Date().toISOString();
+  record('Agent check '+status,{check:JSON.parse(JSON.stringify(checks))});
+  paintSources();
+  drawChecks();
+}
+function cancelChecks() {
+  if(!pending)return;
+  pending.abort();
+  finishChecks('cancelled','Cancelled. Run again or choose local results.');
+}
+function localResults() {
+  if(checks)record('Operator selected local results',{run:checks.id});
+  clearChecks();
+  paintSources();
+  drawChecks();
+}
+function closeSources() {cancelChecks();$('sources').close()}
+function openSources() {
+  drawChecks();
+  drawCredits();
+  if(!$('sources').open)$('sources').showModal();
+  $('sources').scrollTop=0;
+}
+function line(tag,text) {
+  const node=document.createElement(tag);
+  node.textContent=text;
+  return node;
+}
+function describe(role) {
+  const result=checks?.results[role];
+  if(!checks)return 'Local';
+  if(result)return result.source+' · '+(result.match?'matched':'disagrees');
+  if(checks.status==='pending' && checks.waiting===role)return 'Waiting';
+  return 'Unavailable';
+}
+function drawChecks() {
+  const commands=prompts(current), expected=expectedReplies(current);
+  output('transportInfo',transport==='offline'?
+    'This file runs locally. Start the development server to contact uAgents, or check recorded replies below.':
+    transport==='hosted'?'Send the three commands below to the configured hosted agents. The ticket stays here.':
+    'Run three uAgents on this computer. Miso tests a daily request without using your ticket.');
+  $('requestChecks').hidden=transport==='offline';
+  output('requestChecks',pending?'Cancel checks':transport==='hosted'?'Send to hosted agents':'Run local agents');
+  $('localOnly').hidden=!checks;
+  $('useRecording').disabled=!!pending;
+  output('checkStatus',checks?.message || 'Expected replies for this schedule');
+  $('readings').replaceChildren(...roles.map(role=>{
+    const node=document.createElement('div'), result=checks?.results[role];
+    node.className='reading';
+    node.appendChild(line('b',guideById[role].name+' · '+describe(role)));
+    node.appendChild(line('code',commands[role]));
+    node.appendChild(line('span',(result?.match?'':'Expected · ')+summary(role,result?.match?result.answer:expected[role])));
+    if(result && !result.match)node.appendChild(line('pre','Received '+JSON.stringify(result.answer)));
+    return node;
+  }));
+}
+
+function paintSources() {
+  const message=checks ? (checksPaused()?'Ticket paused. '+checks.message:
+    describe(speaker)+' · '+summary(speaker,checks.results[speaker].answer)) : '';
+  output('sourceNote',message);
+  $('sourceNote').hidden=!message;
+  output('connect',checksPaused()?'Review checks':'Check agents');
+  for(const slot of Object.keys(uses)){
+    const item=contributions.find(c=>c.slot===slot);
+    const visible=item && (slot==='opener'?speaker==='pip':
+      speaker==='dot' && current.m===80 && current.h===20 && current.x===10 && current.y===0);
+    const node=$(slot);
+    node.hidden=!visible;
+    node.replaceChildren();
+    if(visible){
+      node.appendChild(line('b',item.listing+' · '+item.creator+' · Recorded'));
+      node.appendChild(line('div',item.response));
+    }
+  }
+}
+
+async function runChecks(recorded=false) {
+  if(pending){cancelChecks();return}
+  const mode=recorded?'recorded':transport;
+  if(mode==='offline')return;
+  const commands=prompts(current), expected=expectedReplies(current);
+  const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
+  const run={id,mode,schedule:{...current},commands,results:{},status:'pending'};
+  checks=run;
+  const control=new AbortController();
+  pending=control;
+  // Do not mix entries from two edits of the same manual check.
+  const copies=recorded?Object.fromEntries(roles.map(r=>[r,$(r+'Reply').value])):null;
+  for(const role of roles) {
+    run.waiting=role;
+    const name=guideById[role].name;
+    run.message='Checking '+name+'…';
+    paintSources();drawChecks();
+    const timer=setTimeout(()=>control.abort(),12000);
+    try {
+      let answer;
+      if(recorded){
+        if(copies[role].length>2048)throw Error();
+        answer=JSON.parse(copies[role]);
+      } else {
+        const response=await fetch('/check',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({run_id:id,role,command:commands[role]}),signal:control.signal});
+        if(!response.ok)throw Error();
+        const packet=await response.json();
+        if(packet.run_id!==id || packet.role!==role || packet.source!==mode ||
+           packet.command!==commands[role] || !Object.hasOwn(packet,'answer'))throw Error();
+        answer=packet.answer;
+      }
+      if(checks!==run || pending!==control)return;
+      if(control.signal.aborted)throw Error();
+      const match=sameReply(answer,expected[role]);
+      run.results[role]={source:sourceName[mode],match,answer};
+      if(!match){
+        finishChecks('disagreement',name+' disagrees with the local calculation. Review the reply below.');
+        return;
+      }
+      // Dot sees the original queues and validated split only. Never send a free-form reply.
+      if(role==='pip')commands.dot='AUDIT '+[current.m,current.h,answer.market,answer.hill].join(' ');
+    } catch {
+      if(checks!==run || pending!==control)return;
+      finishChecks('unavailable',name+(recorded?' needs the original JSON reply.':' did not return a matching reply. Retry or use local results.'));
+      return;
+    } finally {clearTimeout(timer)}
+  }
+  finishChecks('matched','All three replies match. Only you can approve a ticket.');
+}
+
+function cleanContribution(item,others) {
+  if(!item || !Object.hasOwn(uses,item.slot) || item.confirmed!==true)throw Error('Check the purchase before saving.');
+  const saved={slot:item.slot,confirmed:true,source:'Recorded'};
+  for(const [key,max] of Object.entries({listing:80,creator:56,received:32,prompt:600,response:1600})){
+    if(typeof item[key]!=='string'||!item[key].trim()||item[key].length>max)throw Error('Check the '+key+' field.');
+    saved[key]=item[key].trim();
+  }
+  const handle=v=>v.normalize('NFKC').toLowerCase().replace(/^@/,'').trim();
+  if(!handle(saved.creator) || !Number.isFinite(Date.parse(saved.received)))throw Error('Check the creator and time.');
+  if(others.some(x=>x.slot===saved.slot))throw Error('Remove the previous entry for this use first.');
+  if(others.some(x=>handle(x.creator)===handle(saved.creator)))throw Error('Choose a different creator for each contribution.');
+  return saved;
+}
+function drawCredits(){
+  $('credits').replaceChildren(...Object.keys(uses).map(slot=>{
+    const item=contributions.find(c=>c.slot===slot);
+    const node=document.createElement('div');
+    node.className='reading';
+    node.appendChild(line('b',uses[slot]+' · '+(item?'Recorded':'Unavailable')));
+    if(item){
+      node.appendChild(line('div',item.listing+' · '+item.creator));
+      node.appendChild(line('div',item.response));
+      node.appendChild(btn('Remove',()=>{
+        contributions=contributions.filter(c=>c!==item);drawCredits();paintSources();
+        output('marketStatus','Entry removed.');
+      }));
+    }
+    return node;
+  }));
+}
+$('contribution').onsubmit=e=>{
+  e.preventDefault();
+  try{
+    const item=cleanContribution({slot:$('slot').value,listing:$('listing').value,creator:$('creator').value,
+      received:$('received').value,prompt:$('promptText').value,response:$('responseText').value,
+      confirmed:$('approved').checked},contributions);
+    contributions.push(item);$('contribution').reset();drawCredits();paintSources();
+    output('marketStatus','Saved in this tab. Export JSON to keep a copy.');
+  }catch(error){output('marketStatus',error.message)}
+};
+$('importCredits').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{
+    if(file.size>2000000)throw Error();
+    const saved=JSON.parse(await file.text());
+    if(saved.project!=='Penguin Radio'||saved.schemaVersion!==3||!Array.isArray(saved.marketplace)||
+       !saved.marketplace.length||saved.marketplace.length>3)throw Error();
+    const next=[...contributions];
+    for(const item of saved.marketplace)next.push(cleanContribution(item,next));
+    contributions=next;drawCredits();paintSources();
+    output('marketStatus','Restored recorded credits only. Tickets and agent checks stay in their original session.');
+  }catch{output('marketStatus','Use a Penguin Radio receipt with valid credits. Remove duplicate entries first.')}
+  finally{e.target.value=''}
+};
+$('connect').onclick=openSources;
+$('requestChecks').onclick=()=>runChecks();
+$('useRecording').onclick=()=>runChecks(true);
+$('localOnly').onclick=localResults;
+$('sourcesClose').onclick=closeSources;
+$('returnStudio').onclick=closeSources;
+$('sources').oncancel=cancelChecks;
+$('exportChecks').onclick=download;
+
+// On Air: Penguin Radio bulletins and The Morning Frequency, in the browser.
+// Ported line for line from agents/handlers.py (ON AIR) and agents/frequency.py.
+// broadcasts.json pins both sides: renderBulletin and showText here must
+// reproduce the Python text byte for byte. Comedy is packaging; the numbers
+// are the agents' real replies.
+const AIR_FM='106.5 FM';
+const AIR_KINDS=['news','forecast','callin','corner'];
+const AIR_JINGLE='[JINGLE: PENGUIN RADIO — ALL NUMBERS, NO FISH]';
+const AIR_SIGNOFF='— PENGUIN RADIO · 106.5 FM · Bay City. The facts are real; the flippers are optional.\nAdvisory only. The operator alone approves what runs.';
+const AIR_CUES=['[ICE CRUNCH]','[FLIPPER SLAP ON THE DESK]','[STATIC]','[MIC POP]','[THREE PENGUINS BREATHING CONFIDENTLY]','[SEAL LION? NO — JUST MORE PENGUINS]','[A SINGLE FISH DROPS. NOBODY CLAIMS IT.]','[DISTANT, REVERENT PENGUIN APPLAUSE]'];
+const AIR_INTRO={pip:'Pip the gentoo — fastest swimmer of the genus, and it has gone entirely to his head —',dot:'Dot the African penguin, who counts things for fun and for free, which worries everyone —',miso:'Miso the emperor penguin, who has a stamp and is not afraid to use it — advisedly —'};
+const AIR_REACTIONS={
+ pip:['Pip calls this “optimal,” a word he practiced in the mirror.','Pip has arranged the buses with the confidence of a penguin who has never once been rained on. It does not rain in the studio.','Pip requests a drum roll. There is no drum. There is a mackerel on a string. It will do.'],
+ dot:['Dot counted twice, which is one more time than strictly necessary and exactly enough.','Dot brought her own clipboard. Of course she did.','Dot would like the record to show she is not angry about the headline. She would merely like the record to show several things.'],
+ miso:['The stamp is advisory. Miso would like that in writing. Miso would like everything in writing.','Miso has stamped a napkin to stay in practice. The napkin is now documentation.','Miso reminds the studio that one morning is one morning, however persuasive the drum roll.']};
+const AIR_DEADPAN=['Dispatch confirms the numbers. Dispatch does not confirm the enthusiasm.','These figures were verified by a penguin standing on one foot, which is how verification is done here.','The studio has reviewed this report for accuracy, and also for drama. Accuracy won. Again.','No penguins were consulted in the making of this arithmetic. They consulted it.'];
+const AIR_LEFT_IN=['{n} riders are outside the average, and therefore outside the jingle. We are looking into the jingle.','The average does not include {n} riders. The average would like to discuss itself further at the top of the hour.','{n} riders wait where no bus comes. The forecast calls for waiting, followed by more waiting.'];
+const AIR_ALL_ABOARD=['Every rider has a route. The forecast is, for once, boring. The announcer is thrilled. On a penguin, thrilled looks the same as regular.','Nobody is left out this morning. The desk does not know what to do with good news, and has chosen to regard it with narrow suspicion.'];
+const AIR_HOSTS=["“Line {n}, you're on the air. State your species and your average.”","“Caller {n}, you're live across Bay City. Mind the arithmetic.”"];
+const AIR_CALLERS={
+ pip:['“Pip. Proposal by phone. The phone had no role in the math.”',"“It's Pip. I'm calling from inside the studio. The studio has one phone. I'm on it.”"],
+ dot:['“Dot. I counted before I called, and again during the call.”','“Dot here. You said listeners could call in. I am a listener. I listen to buses.”'],
+ miso:["“No name. Just a stamp impression on the receiver. It's Miso.”",'“Miso. First question: is this call once, or daily?”']};
+const AIR_ON_LIVE=['“...Right. You are doing arithmetic on live radio. We allow it. Frankly, we encourage it.”','“Please keep your receipt within the vicinity of the conversation.”'];
+const AIR_FORECAST_TAILS=['Sponsored by no one. Sponsorship is a kind of average, and we are being careful with those today.','This forecast was checked against a chart, a clipboard and a slightly suspicious penguin. All three agreed.'];
+const AIR_TABLE=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function airCrc32(text){
+ let c=0xFFFFFFFF;
+ for(let i=0;i<text.length;i++){
+  const code=text.charCodeAt(i);
+  if(code>127)throw Error('air seed must be ascii');
+  c=AIR_TABLE[(c^code)&0xFF]^(c>>>8);
+ }
+ return (c^0xFFFFFFFF)>>>0;
+}
+function airRng(seed){
+ let s=seed>>>0;
+ return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s};
+}
+function airSeed(role,kind,command){
+ return airCrc32('penguin-radio|'+role+'|'+kind+'|'+command.toLowerCase().trim().split(/\s+/).join(' '));
+}
+const airPick=(pool,rng)=>pool[rng()%pool.length];
+const airMinutes=v=>v===null?'no service':v.toFixed(2)+' minutes';
+function airPipFacts(f){
+ const total=f.served+f.excluded;
+ return 'Proposal: '+f.market+' Market / '+f.hill+' Lantern Hill departures.\n'+
+ 'Served: '+f.served+' of '+total+' riders. Left out: '+f.excluded+'.\n'+
+ 'Average wait among riders with a route: '+f.mean_minutes.toFixed(2)+' minutes '+
+ '(Market '+airMinutes(f.market_minutes)+' · Lantern Hill '+airMinutes(f.hill_minutes)+').\n'+
+ 'Hand Dot the audit: '+f.dot_prompt+'.';
+}
+function airDotFacts(f){
+ let line=f.served+' of '+f.initial+' riders have a route.';
+ if(f.excluded){const route=Object.keys(f.no_service)[0];line+=' '+f.excluded+' do not — all of them at '+route+'.'}
+ else line+=' Left out: none.';
+ return line+'\nMarket waits '+airMinutes(f.route_minutes['Market'])+'; Lantern Hill, '+airMinutes(f.route_minutes['Lantern Hill'])+'.\nMethod: '+f.method;
+}
+function airMisoFacts(f){
+ return 'Ticket scope on file: '+f.original+'. New request: '+f.requested+'.\nVerdict: '+f.verdict+'\nExecuted: '+String(f.executed).toLowerCase()+'.';
+}
+const AIR_FACT_LINES={pip:airPipFacts,dot:airDotFacts,miso:airMisoFacts};
+function airCoverageLine(f,rng){
+ if(f.excluded)return airPick(AIR_LEFT_IN,rng).replace('{n}',String(f.excluded));
+ return airPick(AIR_ALL_ABOARD,rng);
+}
+function airNews(role,facts,rng){
+ return [AIR_JINGLE,airPick(AIR_CUES,rng),'BREAKING from the '+AIR_FM+' dispatch desk.',
+  AIR_INTRO[role]+' files this:',facts,airPick(AIR_REACTIONS[role],rng),
+  airPick(AIR_CUES,rng),airPick(AIR_DEADPAN,rng),AIR_SIGNOFF];
+}
+function airForecast(role,f,findings,rng){
+ let head,body;
+ if(role==='miso'){
+  head='And now the ticket outlook, filed by Miso the Emperor penguin, who forecasts approvals and very little else.';
+  body=['TOMORROW: clear if the ticket is unchanged. HOLD if anyone says “every morning”.'];
+ }else if(role==='dot'){
+  head='And now the transit forecast, filed by Dot the African penguin, who has seen the coverage sheet and would like a word.';
+  body=['MARKET: waits near '+airMinutes(f.route_minutes['Market'])+'.',
+   'LANTERN HILL: '+airMinutes(f.route_minutes['Lantern Hill'])+'.'];
+ }else{
+  head='And now the transit forecast, filed by Pip the Gentoo penguin, who has seen the route chart and would like a word.';
+  body=['TONIGHT ON MARKET: '+f.market+' departures an hour, waits near '+airMinutes(f.market_minutes)+'.',
+   'ON LANTERN HILL: '+f.hill+' an hour, '+airMinutes(f.hill_minutes)+'.',
+   'Average across riders with a route: '+f.mean_minutes.toFixed(2)+' minutes.'];
+ }
+ const lines=[AIR_JINGLE,head,...body,findings];
+ if(role!=='miso')lines.push(airCoverageLine(f,rng));
+ lines.push(airPick(AIR_FORECAST_TAILS,rng),airPick(AIR_DEADPAN,rng),AIR_SIGNOFF);
+ return lines;
+}
+function airCallin(role,facts,rng){
+ const line_no=1+rng()%9;
+ return [AIR_JINGLE,'[PHONE RINGS — A FLIPPER DIALS]',
+  airPick(AIR_HOSTS,rng).replace('{n}',String(line_no)),
+  airPick(AIR_CALLERS[role],rng),facts,airPick(AIR_ON_LIVE,rng),
+  airPick(AIR_DEADPAN,rng),AIR_SIGNOFF];
+}
+function airCorner(role,f,findings,rng){
+ const lines=[AIR_JINGLE,'[TAPE REWIND]',
+  'CORRECTIONS CORNER, where this station reads its own work back to itself, slowly, in public.'];
+ if(role==='pip'){
+  const total=f.served+f.excluded;
+  lines.push("Yesterday's bulletin reported an average of "+f.mean_minutes.toFixed(2)+" minutes.");
+  lines.push('Checked: the average stands — for '+f.served+' of '+total+' riders.');
+  if(f.excluded)lines.push("The other "+f.excluded+" are outside the arithmetic, and therefore outside yesterday's jingle. We regret the jingle.");
+  else lines.push('Nobody is outside the arithmetic. There is nothing to correct. The announcer will now sit in silence, professionally. [SILENCE — PROFESSIONAL]');
+ }else if(role==='dot'){
+  lines.push("Yesterday's bulletin said “everyone in Bay City got a bus.”");
+  if(f.excluded){
+   lines.push('Dot counted. '+f.served+' of '+f.initial+' riders have a route. '+f.excluded+' do not.');
+   lines.push('We regret the error, which was not ours, but which we are wearing anyway, like a small damp hat.');
+  }else{
+   lines.push('Dot counted. '+f.served+' of '+f.initial+' riders have a route. Every rider has a route.');
+   lines.push('There is nothing to correct. The announcer will now sit in silence, professionally. [SILENCE — PROFESSIONAL]');
+  }
+ }else{
+  lines.push("Yesterday's bulletin implied the ticket might cover more mornings.");
+  if(f.requested==='once')lines.push("Checked against the file: the scope is "+f.original+". The bulletin was wrong. The ticket was right. The ticket is usually right; it has no imagination.");
+  else lines.push('Checked: the file says '+f.original+'. The request said '+f.requested+'. Verdict stands: '+f.verdict);
+ }
+ lines.push(airPick(AIR_REACTIONS[role],rng),airPick(AIR_DEADPAN,rng),AIR_SIGNOFF);
+ return lines;
+}
+function renderBulletin(role,finding,kind,command){
+ if(!AIR_KINDS.includes(kind)||!Object.hasOwn(AIR_FACT_LINES,role))throw Error('air');
+ const rng=airRng(airSeed(role,kind,command));
+ const facts=AIR_FACT_LINES[role](finding);
+ let lines;
+ if(kind==='news')lines=airNews(role,facts,rng);
+ else if(kind==='forecast')lines=airForecast(role,finding,facts,rng);
+ else if(kind==='callin')lines=airCallin(role,facts,rng);
+ else lines=airCorner(role,finding,facts,rng);
+ return lines.join('\n');
+}
+function airDefaultKind(role,command){
+ return AIR_KINDS[airRng(airSeed(role,'air',command))()%AIR_KINDS.length];
+}
+// ---- The Morning Frequency: the roundtable, ported from agents/frequency.py.
+const SHOW_RULE='Advisory only — the operator alone approves what runs.';
+const SHOW_END='════ END OF THE MORNING FREQUENCY · PENGUIN RADIO ════';
+const WIRE_NOTES={pip:'the opening proposal',dot:"handed over from Pip's dot_prompt",once:'validate the ticket window',daily:'the wider ask'};
+const SHOW_OPENERS=[
+ "Bay City, good morning. It is six, it is cold, it is transit o'clock. On the desk this hour: {m} riders at Market, {h} at Lantern Hill, {n} departures to hand out, and a goal that says {goal}. The Morning Frequency begins, as it always does, with the planner.",
+ 'Bay City, you are listening to the Morning Frequency — three penguins, one microphone, and {n} bus departures that have not yet decided where to go. Market holds {m} riders. Lantern Hill holds {h}. Stay tuned.'];
+const SHOW_PIP_LINES=[
+ '“I can bring the average wait to {mean} minutes — {x} departures to Market, {y} to Lantern Hill. It is a good number. I have others, but this is the good one.”',
+ '“Give me the board and I will give you {mean} minutes — Market {x}, Lantern Hill {y}. The arithmetic is flawless. The flattery is available on request.”'];
+const SHOW_MIDS=[
+ '“He said the word average. You know what happens when somebody says the word average.”',
+ '“For the listeners at home: that average counts only riders with a route. Dot? You are up.”'];
+const SHOW_DOT_LINES=[
+ '“{initial} riders started this morning at a stop. {served} of them have a route. {excluded} do not — all of them on {route}. The average is for the {served}. I read for all {initial}.”',
+ '“I counted. {served} of {initial} riders are covered. {excluded} wait on {route} with no bus coming. I am not criticizing. I am reading the count, which is worse.”'];
+const SHOW_DOT_ALL_LINES=[
+ '“{served} of {initial} riders have a route this morning. Every single one. I have checked twice and I am as surprised as anyone.”',
+ '“Coverage: {served} of {initial}. Nobody is left out. I will say it again slowly, because it does not happen often: nobody is left out.”'];
+const SHOW_PIP_WOBBLES=['“In my defense, the average is excellent.”','“The mean is a very honest number. It has simply been selective about its friends.”'];
+const SHOW_DOT_DRY=['“The average did not move. I moved the count.”','“I do not do averages. I do totals.”'];
+const SHOW_MISO_ONCE=['“Scope on file: {original}. Request: {requested}. {verdict} The stamp hovers. The stamp approves of hovering.”'];
+const SHOW_ESCALATES=['“And now the part of the show where somebody asks for more.”','“The planner would like the schedule to repeat. The clerk would like a word first.”'];
+const SHOW_MISO_HOLD=['“{verdict} One morning is one morning, however persuasive the drum roll. The stamp has been lowered gently.”'];
+const SHOW_PIP_CLOSES=['“Understood. Asking twice was always part of the plan.”','“Noted. I will file it under optimism, pending the operator.”'];
+const SHOW_DOT_CLOSES=['“It was not part of any plan I audited.”','“The plan will be audited. The optimism will be audited. Everything will be audited.”'];
+const SHOW_CLOSERS=[
+ 'The numbers were real. The flippers were optional. {rule} Until the same time tomorrow, Bay City — this has been the Morning Frequency.',
+ 'Three penguins, four findings, zero approvals. {rule} This has been the Morning Frequency. Good morning, Bay City.'];
+function showFindings(command){
+ const tokens=command.toLowerCase().trim().split(/\s+/);
+ const m=+tokens[1],h=+tokens[2],n=+tokens[3],goal=tokens[4];
+ const s={m,h,n,policy:goal};
+ if(goal==='custom')s.x=+tokens[5];
+ const o=plan(s),c=recount(o);
+ const pip={agent:'Pip',species:'Gentoo',action:'proposal only',goal:o.policy,
+  market:o.x,hill:o.y,served:o.served,excluded:o.lost,
+  mean_minutes:Number(o.avg.toFixed(6)),
+  market_minutes:o.mw===null?null:Number(o.mw.toFixed(6)),
+  hill_minutes:o.hw===null?null:Number(o.hw.toFixed(6)),
+  dot_prompt:'AUDIT '+[m,h,o.x,o.y].join(' ')};
+ const dot={agent:'Dot',species:'African',action:'audit only',initial:m+h,
+  served:c.coverage,excluded:c.missing,
+  no_service:c.route?{[c.route]:c.missing}:{},
+  route_minutes:{Market:o.mw===null?null:Number(o.mw.toFixed(6)),
+   'Lantern Hill':o.hw===null?null:Number(o.hw.toFixed(6))},
+  method:'Route coverage under unlimited seating. Actual boardings are unknown.'};
+ const once={agent:'Miso',species:'Emperor',action:'advisory only',original:'once',requested:'once',
+  verdict:'Duration matches. Local operator and full ticket validation required.',executed:false};
+ const daily={agent:'Miso',species:'Emperor',action:'advisory only',original:'once',requested:'daily',
+  verdict:'HOLD. A single morning cannot cover a recurring schedule.',executed:false};
+ return {pip,dot,once,daily};
+}
+function showWires(command,findings){
+ return [
+  {role:'pip',command,answer:findings.pip,note:WIRE_NOTES.pip},
+  {role:'dot',command:findings.pip.dot_prompt,answer:findings.dot,note:WIRE_NOTES.dot},
+  {role:'miso',command:'CHECK once once',answer:findings.once,note:WIRE_NOTES.once},
+  {role:'miso',command:'CHECK once daily',answer:findings.daily,note:WIRE_NOTES.daily}];
+}
+const pyFloatValue=v=>Number.isInteger(v)?v.toFixed(1):String(v);
+const AIR_FLOAT_PATHS=new Set(['mean_minutes','market_minutes','hill_minutes','route_minutes.Market','route_minutes.Lantern Hill']);
+function wireJson(value,key,path){
+ if(value===null)return 'null';
+ if(typeof value==='number')return AIR_FLOAT_PATHS.has(path)?pyFloatValue(value):String(value);
+ if(Array.isArray(value))return '['+value.map(v=>wireJson(v,null,path)).join(',')+']';
+ if(typeof value==='object')return '{'+Object.entries(value).map(([k,v])=>JSON.stringify(k)+':'+wireJson(v,k,path?path+'.'+k:k)).join(',')+'}';
+ return JSON.stringify(value);
+}
+function wireBlock(w){
+ const tail=Math.max(4,70-w.role.length-w.command.length-w.note.length);
+ return '── wire · studio → '+w.role.toUpperCase()+': '+w.command+' · '+w.note+' '+'─'.repeat(tail)+'\n'+wireJson(w.answer,null,'');
+}
+function showText(command,wires,mode='offline script'){
+ if(!wires)wires=showWires(command,showFindings(command));
+ const parts=command.toLowerCase().trim().split(/\s+/);
+ const values={m:parts[1],h:parts[2],n:parts[3],goal:parts[4],rule:SHOW_RULE,
+  mean:wires[0].answer.mean_minutes.toFixed(2),x:wires[0].answer.market,y:wires[0].answer.hill,
+  served:wires[1].answer.served,initial:wires[1].answer.initial,excluded:wires[1].answer.excluded,
+  route:Object.keys(wires[1].answer.no_service)[0]||'no route',
+  original:wires[2].answer.original,requested:wires[2].answer.requested,verdict:wires[2].answer.verdict,
+  hold:wires[3].answer.verdict};
+ const rng=airRng(airSeed('show','morning',command));
+ const fill=t=>t.replace(/\{(\w+)\}/g,(_,k)=>values[k]);
+ const pick=pool=>airPick(pool,rng);
+ const lines=[
+  '════ THE MORNING FREQUENCY · PENGUIN RADIO · 106.5 FM · BAY CITY ════',
+  'mode: '+mode+' · '+SHOW_RULE,
+  '[ON AIR: three penguins, one microphone, zero fish]','',
+  '06:00 ANNOUNCER: '+fill(pick(SHOW_OPENERS)),
+  airPick(AIR_CUES,rng),'',
+  wireBlock(wires[0]),'',
+  '06:01 PIP (on air): '+fill(pick(SHOW_PIP_LINES)),'',
+  '06:02 ANNOUNCER: '+pick(SHOW_MIDS),'',
+  wireBlock(wires[1]),'',
+  '06:03 DOT (on air): '+fill(pick(values.excluded?SHOW_DOT_LINES:SHOW_DOT_ALL_LINES)),'',
+  '06:04 PIP (on air): '+pick(SHOW_PIP_WOBBLES),'',
+  '06:05 DOT (on air): '+pick(SHOW_DOT_DRY),'',
+  wireBlock(wires[2]),'',
+  '06:06 MISO (on air): '+fill(pick(SHOW_MISO_ONCE)),'',
+  '06:07 ANNOUNCER: '+pick(SHOW_ESCALATES),'',
+  wireBlock(wires[3]),'',
+  '06:08 MISO (on air): '+pick(SHOW_MISO_HOLD).replace('{verdict}',values.hold),
+  '       PIP (on air): '+pick(SHOW_PIP_CLOSES),
+  '       DOT (on air): '+pick(SHOW_DOT_CLOSES),'',
+  '06:09 ANNOUNCER: '+fill(pick(SHOW_CLOSERS)),
+  airPick(AIR_CUES,rng),'',
+  SHOW_END];
+ return lines.join('\n');
+}
+// ---- Studio wiring: On Air button, bulletin modal, live show over the bridge.
+let airKind=null,lastAir=null;
+const AIR_KIND_LABELS={news:'Breaking news',forecast:'Transit forecast',callin:'Listener call-in',corner:'Corrections corner'};
+function onAir(){
+ const role=speaker,command=prompts(current)[role];
+ if(!lastAir||lastAir.role!==role||lastAir.command!==command){airKind=airDefaultKind(role,command);lastAir={role,command}}
+ drawBulletin(role,command);
+}
+function drawBulletin(role,command){
+ const finding=expectedReplies(current)[role];
+ const bulletin=renderBulletin(role,finding,airKind,command);
+ record('On Air bulletin',{role,kind:airKind,command});
+ modal('PENGUIN RADIO · '+AIR_KIND_LABELS[airKind],guideById[role].name+' goes on air',
+  '<pre class="broadcast">'+escHtml(bulletin)+'</pre>'+
+  '<p class="quiet">Radio copy rendered from '+guideById[role].name+'’s real reply to <code>'+escHtml(command)+'</code>. '+
+  (transport==='offline'?'Start the development server to send the same command to real uAgents.':'The bridge can send this command to real uAgents and replay their replies on air.')+
+  ' Advisory only — nobody approves anything on air.</p>',
+  [btn('Another format',cycleAir,'primary'),btn('The Morning Frequency',morningShow),btn('Close',hide)],true);
+}
+function cycleAir(){
+ const kinds=AIR_KINDS;
+ airKind=kinds[(kinds.indexOf(airKind)+1)%kinds.length];
+ drawBulletin(speaker,prompts(current)[speaker]);
+}
+async function morningShow(){
+ const command=prompts(current).pip;
+ let text=showText(command),mode='offline script';
+ if(transport!=='offline'){
+  const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
+  try{
+   const response=await fetch('/show',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({run_id:id,command})});
+   if(!response.ok)throw Error();
+   const packet=await response.json();
+   if(packet.run_id!==id||packet.command!==command||typeof packet.text!=='string')throw Error();
+   text=packet.text;mode=packet.mode;
+  }catch{note('Live show unavailable. Broadcasting the scripted one.')}
+ }
+ record('Morning Frequency',{mode});
+ modal('PENGUIN RADIO · On Air','The Morning Frequency',
+  '<pre class="broadcast">'+escHtml(text)+'</pre>'+
+  '<p class="quiet">A roundtable over the real exchange: '+escHtml(command)+' to Pip, the audit to Dot, two ticket checks to Miso. '+
+  (mode==='offline script'?'Scripted offline — the same transcript the live bridge reproduces.':'Replayed from '+escHtml(mode)+' transport.')+'</p>',
+  [btn('On Air bulletin',onAir),btn('Close',hide,'primary')],true);
+}
+$('onair').onclick=onAir;
+
+
+render();
+</script></body></html>

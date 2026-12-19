@@ -1,0 +1,6 @@
+# Optional loopback and hosted transport. Tested with Python 3.14 on 18 Dec 2026.
+# https://pypi.org/project/uagents/0.26.1/
+uagents==0.26.1
+uagents-core==0.4.13
+uvicorn==0.58.0
+bech32==1.2.0
