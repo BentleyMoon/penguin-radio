@@ -52,7 +52,7 @@ async def on_chat(ctx: Context, sender: str, msg: ChatMessage):
             return
         answer = reply(ROLE, text)
         content = [TextContent(type='text', text=answer)]
-        if not answer.startswith('Try '):
+        if answer.startswith('{'):
             content.append(EndSessionContent(type='end-session'))
         await ctx.send(sender, ChatMessage(timestamp=datetime.now(timezone.utc), msg_id=uuid4(), content=content))
     except Exception:
