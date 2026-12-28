@@ -64,9 +64,9 @@ On macOS/Linux, use `.venv/bin/python` in place of `.venv\Scripts\python.exe`. T
 
 1. Open https://bentleymoon.github.io/penguin-radio/ — notice Pip's **3.00 min** average with **20 left out** (striped dots).
 2. Click **Answer line 2** to hear Mara's call-in and Dot's recount, then click **Restore service** (`7/3`, **5.43 min**, **0 left out**) and **Compare**.
-3. Click **On Air → The Morning Frequency** to inspect the full wire-level broadcast roundtable.
+3. Click **On Air → The Morning Frequency** (and **▶ Listen on air** for the built-in Web Audio FM chime + spoken studio playback) to inspect the full wire-level broadcast roundtable.
 4. Click **Review this schedule → Approve once → Test "every morning"** (blocked by Miso), **Apply once** (punches the one-use ticket), **Try again** (blocked), and **Audit with Biscuit → Alter a copy** (detects receipt tampering while preserving the applied schedule).
-5. Expand **Try generalized resource domains** (Transit, Mobile Health Clinics, Food Banks, Warming Shelters) and **Inspect live A2A wire payloads (`PenguinRadio v1.0.0`)** below the studio to watch `Pip → Dot → Miso` JSON exchanges recompute live as you drag sliders.
+5. Expand **Try generalized resource domains** (Transit, Mobile Health Clinics, Food Banks, Warming Shelters), **Inspect live A2A wire payloads (`PenguinRadio v1.0.0`)**, and **Verify an exported receipt JSON** below the studio to watch `Pip → Dot → Miso` wire JSON recompute live and run offline receipt integrity checks.
 
 ## Limits & Honest Boundaries
 

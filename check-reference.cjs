@@ -54,4 +54,16 @@ key('access');key('authorize');tap('buttons',0);tap('buttons',0);tap('buttons',0
 htmlContains('Matched');tap('buttons',1);htmlContains('Receipt differs');tap('buttons',2);htmlContains('Unresolved');tap('buttons',0);htmlContains('Matched');
 assert.equal(run("log.filter(x=>x.id===ticket.id&&x.event==='Applied in simulation').length"),1);
 assert.equal(run("last.x"),7);assert.equal(run("ticket.state"),'used');tap('buttons',3);tap('buttons',1);
-outBlob.text().then(t=>{let d=JSON.parse(t);assert.equal(d.crew.length,6);assert.equal(d.review.tally.correct,6);assert.equal(d.applied.x,7);console.log('Six roles, six case keys, receipt copies, immutable schedule and JSON export passed.')});
+outBlob.text().then(t=>{
+ let d=JSON.parse(t);
+ assert.equal(d.crew.length,6);assert.equal(d.review.tally.correct,6);assert.equal(d.applied.x,7);
+ const intact=run('verifyReceiptObject('+JSON.stringify(d)+')');
+ assert.equal(intact.ok,true,JSON.stringify(intact));
+ const tampered=JSON.parse(JSON.stringify(d));
+ tampered.independentCount.missing=99;tampered.applied.x=9;
+ const caught=run('verifyReceiptObject('+JSON.stringify(tampered)+')');
+ assert.equal(caught.ok,false);assert(caught.issues.length>=2,JSON.stringify(caught));
+ const spoken=run("extractSpokenLines(showText('PLAN 80 20 10 fastest'))");
+ assert(spoken.length>=10 && spoken.every(x=>!x.text.startsWith('{')));
+ console.log('Six roles, six case keys, receipt copies, immutable schedule, JSON receipt verifier and spoken audio parser passed.');
+});

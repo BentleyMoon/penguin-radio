@@ -255,15 +255,17 @@ function onAir(){
  drawBulletin(role,command);
 }
 function drawBulletin(role,command){
+ stopBroadcastAudio();
  const finding=expectedReplies(current)[role];
  const bulletin=renderBulletin(role,finding,airKind,command);
  record('On Air bulletin',{role,kind:airKind,command});
+ const listenBtn=btn('▶ Listen on air',()=>toggleBroadcastAudio(bulletin,listenBtn));
  modal('PENGUIN RADIO · '+AIR_KIND_LABELS[airKind],guideById[role].name+' goes on air',
   '<pre class="broadcast">'+escHtml(bulletin)+'</pre>'+
   '<p class="quiet">Radio copy rendered from '+guideById[role].name+'’s real reply to <code>'+escHtml(command)+'</code>. '+
   (transport==='offline'?'Start the development server to send the same command to real uAgents.':'The bridge can send this command to real uAgents and replay their replies on air.')+
   ' Advisory only — nobody approves anything on air.</p>',
-  [btn('The Morning Frequency',morningShow,'primary'),btn('Another format',cycleAir),btn('Close',hide)],true);
+  [btn('The Morning Frequency',morningShow,'primary'),listenBtn,btn('Another format',cycleAir),btn('Close',hide)],true);
 }
 function cycleAir(){
  const kinds=AIR_KINDS;
@@ -273,6 +275,7 @@ function cycleAir(){
 let showPending=false;
 async function morningShow(){
  if(showPending)return;
+ stopBroadcastAudio();
  showPending=true;
  const command=prompts(current).pip;
  let text=showText(command),mode='offline script';
@@ -292,11 +295,12 @@ async function morningShow(){
  }
  showPending=false;
  record('Morning Frequency',{mode});
+ const listenBtn=btn('▶ Listen on air',()=>toggleBroadcastAudio(text,listenBtn));
  modal('PENGUIN RADIO · On Air','The Morning Frequency',
   '<pre class="broadcast">'+escHtml(text)+'</pre>'+
   '<p class="quiet">A roundtable over the real exchange: '+escHtml(command)+' to Pip, the audit to Dot, two ticket checks to Miso. '+
   (mode==='offline script'?'Scripted offline — the same transcript the live bridge reproduces.':'Replayed from '+escHtml(mode)+' transport.')+'</p>',
-  [btn('On Air bulletin',onAir),btn('Close',hide,'primary')],true);
+  [btn('On Air bulletin',onAir),listenBtn,btn('Close',hide,'primary')],true);
 }
 $('onair').onclick=onAir;
 
@@ -333,5 +337,154 @@ $('domains').onclick=e=>{
 const _baseRender=render;
 render=function(){_baseRender();paintWire()};
 paintDomains();
+
+// --- Live Web Audio FM chime + browser speech broadcast synthesizer ---
+let airPlaying=false,airBtn=null;
+function extractSpokenLines(text){
+ const out=[];
+ for(const raw of String(text||'').split('\n')){
+  const s=raw.trim();
+  if(!s||s.startsWith('═')||s.startsWith('──')||s.startsWith('{')||s.startsWith('[')||s.startsWith('mode:'))continue;
+  let speaker='announcer',spoken=s;
+  const m=s.match(/^(?:\d{2}:\d{2}\s+)?(ANNOUNCER|PIP|DOT|MISO)(?:\s*\(on air\))?:\s*(.+)$/i);
+  if(m){speaker=m[1].toLowerCase();spoken=m[2]}
+  spoken=spoken.replace(/[“”]/g,'"').replace(/^—\s*/,'');
+  if(spoken)out.push({speaker,text:spoken});
+ }
+ return out;
+}
+function playRadioChime(){
+ if(typeof window==='undefined')return;
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC)return;
+ try{
+  const ac=new AC(),now=ac.currentTime;
+  [523.25,659.25,783.99].forEach((freq,i)=>{
+   const o=ac.createOscillator(),g=ac.createGain();
+   o.type='triangle';o.frequency.value=freq;
+   g.gain.setValueAtTime(0.0001,now+i*0.11);
+   g.gain.exponentialRampToValueAtTime(0.08,now+i*0.11+0.02);
+   g.gain.exponentialRampToValueAtTime(0.0001,now+i*0.11+0.32);
+   o.connect(g);g.connect(ac.destination);
+   o.start(now+i*0.11);o.stop(now+i*0.11+0.34);
+  });
+  // Brief warm FM tuner static burst
+  const len=Math.floor(ac.sampleRate*0.18),buf=ac.createBuffer(1,len,ac.sampleRate),ch=buf.getChannelData(0);
+  for(let i=0;i<len;i++)ch[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/len)*0.035;
+  const src=ac.createBufferSource(),flt=ac.createBiquadFilter();
+  src.buffer=buf;flt.type='bandpass';flt.frequency.value=1800;
+  src.connect(flt);flt.connect(ac.destination);src.start(now+0.28);
+  setTimeout(()=>ac.close().catch(()=>{}),900);
+ }catch{}
+}
+function stopBroadcastAudio(){
+ airPlaying=false;
+ if(airBtn){airBtn.textContent='▶ Listen on air';airBtn=null}
+ if(typeof window!=='undefined'&&window.speechSynthesis){try{window.speechSynthesis.cancel()}catch{}}
+}
+function toggleBroadcastAudio(text,buttonEl){
+ if(airPlaying){stopBroadcastAudio();return}
+ playRadioChime();
+ if(typeof window==='undefined'||!window.speechSynthesis||typeof SpeechSynthesisUtterance==='undefined'){
+  note('Played FM station chime (browser speech synthesis unavailable).');return;
+ }
+ const lines=extractSpokenLines(text);
+ if(!lines.length)return;
+ stopBroadcastAudio();
+ airPlaying=true;airBtn=buttonEl;buttonEl.textContent='■ Stop audio';
+ const profile={announcer:[1.02,0.96],pip:[1.12,1.15],dot:[1.04,1.02],miso:[0.92,0.82]};
+ let idx=0;
+ const next=()=>{
+  if(!airPlaying||idx>=lines.length){stopBroadcastAudio();return}
+  const item=lines[idx++];
+  const u=new SpeechSynthesisUtterance(item.text);
+  const [rate,pitch]=profile[item.speaker]||profile.announcer;
+  u.rate=rate;u.pitch=pitch;
+  u.onend=next;u.onerror=()=>stopBroadcastAudio();
+  window.speechSynthesis.speak(u);
+ };
+ setTimeout(()=>{if(airPlaying)next()},380);
+}
+const _baseHide=hide;
+hide=function(){stopBroadcastAudio();_baseHide()};
+
+// --- Offline Receipt JSON Integrity Verifier ---
+function snapshotReceipt(){
+ return {
+  schemaVersion:3,project:'Penguin Radio',mode:'Local fictional simulation',
+  crew:crew.map(({id,name,species,job})=>({id,name,species,job})),
+  review:{caseSet:'bay-city-v1',round,attempted:answers.length,tally:tally(answers),answers},
+  exported:new Date().toISOString(),baseline:pin,preview:current,
+  independentCount:recount(current),applied:last,events:log,
+  agentChecks:checks,marketplace:contributions
+ };
+}
+function verifyReceiptObject(doc){
+ const passed=[],issues=[];
+ if(!doc||typeof doc!=='object')return {ok:false,passed,issues:['Input is not a JSON object.']};
+ if(doc.project==='Penguin Radio')passed.push('Project identifier matches Penguin Radio.');
+ else issues.push('Unexpected project field: '+String(doc.project));
+ if(Number.isInteger(doc.schemaVersion)&&doc.schemaVersion>=2)passed.push('Schema version v'+doc.schemaVersion+' recognized.');
+ else issues.push('Missing or unsupported schemaVersion.');
+ const speciesCount=Array.isArray(doc.crew)?new Set(doc.crew.map(c=>c&&c.species)).size:0;
+ if(speciesCount===6)passed.push('All 6 distinct crew species recorded.');
+ else issues.push('Expected 6 distinct crew species, found '+speciesCount+'.');
+ const pv=doc.preview;
+ if(!pv||![pv.m,pv.h,pv.n,pv.x,pv.y].every(Number.isSafeInteger)||pv.x+pv.y!==pv.n){
+  issues.push('Preview schedule is missing or has invalid integer split.');
+ }else{
+  const rc=recount(pv),ic=doc.independentCount;
+  if(ic&&ic.coverage===rc.coverage&&ic.missing===rc.missing&&ic.route===rc.route){
+   passed.push('Independent coverage recount matches ('+rc.coverage+' served, '+rc.missing+' excluded).');
+  }else{
+   issues.push('Independent coverage mismatch: expected '+rc.coverage+' served / '+rc.missing+' excluded, receipt claims '+String(ic?.coverage)+' / '+String(ic?.missing)+'.');
+  }
+  const sim=plan({m:pv.m,h:pv.h,n:pv.n,policy:'custom',x:pv.x});
+  if(typeof pv.avg==='number'&&Math.abs(pv.avg-sim.avg)<1e-4&&pv.served===sim.served&&pv.lost===sim.lost){
+   passed.push('Preview arithmetic verified ('+pv.x+'/'+pv.y+' split, '+sim.avg.toFixed(2)+' min mean wait).');
+  }else{
+   issues.push('Preview math tampered: recomputed '+sim.avg.toFixed(2)+' min ('+sim.served+' served, '+sim.lost+' excluded), receipt reports '+String(pv.avg)+'.');
+  }
+ }
+ if(doc.applied){
+  const ap=doc.applied,evs=Array.isArray(doc.events)?doc.events:[];
+  const runs=evs.filter(e=>e&&e.event==='Applied in simulation');
+  const ids=runs.map(e=>e.id).filter(x=>x!==undefined);
+  if(new Set(ids).size!==ids.length)issues.push('Duplicate ticket execution detected in event log.');
+  const lastRun=runs[runs.length-1]?.schedule;
+  if(lastRun&&ap.x===lastRun.x&&ap.y===lastRun.y&&ap.m===lastRun.m&&ap.h===lastRun.h&&ap.n===lastRun.n){
+   passed.push('Applied schedule ('+ap.x+'/'+ap.y+') matches logged simulation dispatch.');
+  }else{
+   issues.push('Applied schedule ('+ap.x+'/'+ap.y+') does not match the logged dispatch event ('+String(lastRun?.x)+'/'+String(lastRun?.y)+').');
+  }
+ }else{
+  passed.push('No schedule applied yet in this receipt (preview-only record).');
+ }
+ return {ok:issues.length===0,passed,issues};
+}
+function renderReceiptVerdict(title,res){
+ const cls=res.ok?'vpanel ok':'vpanel bad';
+ const head=(res.ok?'VERIFIED · ':'TAMPER DETECTED · ')+title;
+ const items=(res.ok?res.passed:[...res.issues,...res.passed]).map(x=>'<li>'+escHtml(x)+'</li>').join('');
+ set('receiptVerdict','<div class="'+cls+'"><b>'+escHtml(head)+'</b><ul>'+items+'</ul></div>');
+}
+$('verifyNow').onclick=()=>renderReceiptVerdict('Current tab snapshot',verifyReceiptObject(snapshotReceipt()));
+$('verifyTamper').onclick=()=>{
+ const fake=JSON.parse(JSON.stringify(snapshotReceipt()));
+ fake.independentCount.missing=0;
+ fake.independentCount.coverage=fake.preview.m+fake.preview.h;
+ fake.preview.avg=1.25;
+ renderReceiptVerdict('Tampered copy (falsified mean wait & coverage)',verifyReceiptObject(fake));
+};
+$('receiptFile').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+  if(f.size>2000000)throw Error('Receipt file exceeds 2 MB limit.');
+  const doc=JSON.parse(await f.text());
+  renderReceiptVerdict(f.name,verifyReceiptObject(doc));
+ }catch(err){
+  renderReceiptVerdict(f.name,{ok:false,passed:[],issues:['Could not parse JSON receipt: '+(err.message||'invalid JSON')]});
+ }finally{e.target.value=''}
+};
 
 

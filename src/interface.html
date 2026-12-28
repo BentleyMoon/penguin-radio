@@ -166,6 +166,16 @@ dialog .actions{margin-top:17px}dialog .row button{min-height:36px;padding:7px 1
 <p>Fastest minimizes the reported average. Both routes keeps at least one departure in each district. Even split divides departures as evenly as possible, then favors the lower average. You can also set the split yourself.</p>
 <p>The game calculates the timetable in this tab. Check agents lets you compare replies with those calculations. A hosted check sends fictional route numbers and a duration test. Only you can approve a simulated run. A reload clears the tab. Export the log before leaving.</p>
 </details></div>
+<div class="twocol">
+<details class="box"><summary>Verify an exported receipt JSON (offline tamper check)</summary>
+<p>Re-compute route math, independent coverage, and event-log parity on any exported <code>Penguin-Radio-receipt.json</code> — or test live on this tab.</p>
+<div class="actions verify-actions">
+<button type="button" id="verifyNow">Verify current session</button>
+<button type="button" id="verifyTamper">Simulate tampered receipt</button>
+<label class="filebtn">Load receipt JSON<input type="file" id="receiptFile" accept="application/json,.json"></label>
+</div>
+<div id="receiptVerdict" role="status"></div>
+</details></div>
 </main>
 <footer>Futurism Institute &nbsp; / &nbsp; The Penguin Department of Human Affairs &nbsp; · &nbsp; <a href="demo.html" style="color:var(--ice)">Demo video</a> &nbsp; · &nbsp; <a href="https://github.com/BentleyMoon/penguin-radio" style="color:var(--gold)">GitHub &amp; uAgents</a></footer>
 <dialog id="modal" aria-labelledby="modaltype"><div class="row"><small id="modaltype"></small><button id="close">Close</button></div><div id="body"></div><div class="actions" id="buttons"></div></dialog>
