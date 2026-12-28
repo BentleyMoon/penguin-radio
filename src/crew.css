@@ -112,6 +112,15 @@ button,header button,.headbuttons button,.titleline nav button,#storybuttons but
  dialog{padding:12px}table,th,td,td button{font-size:14px}
  #sources .dials{display:block}
 }
+.domains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.domains button{text-align:left;padding:10px 12px;display:grid;gap:3px;background:#101c35;border:1px solid var(--hair)}
+.domains button b{color:var(--gold);font-size:14px}
+.domains button span{color:var(--muted);font-size:13px;font-weight:500}
+#wirefeed{display:grid;gap:8px;margin-top:12px}
+#wirefeed .wblock{background:#0b1328;border:1px solid var(--hair);border-radius:10px;padding:9px 11px;min-width:0}
+#wirefeed .whead{font:650 12px/1.4 monospace;color:var(--ice);margin-bottom:5px;overflow-wrap:anywhere}
+#wirefeed pre{margin:0;font:12px/1.42 monospace;color:var(--pale);white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:580px){.domains{grid-template-columns:1fr}}
 @media(min-width:1020px) and (max-height:940px){
  header{padding:8px 0}.titleline{margin:10px 0}.titleline>div{display:flex;align-items:baseline;gap:18px}
  .titleline p{margin:0;font-size:15px}h1{font-size:38px}

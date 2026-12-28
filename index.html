@@ -214,6 +214,15 @@ button,header button,.headbuttons button,.titleline nav button,#storybuttons but
  dialog{padding:12px}table,th,td,td button{font-size:14px}
  #sources .dials{display:block}
 }
+.domains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.domains button{text-align:left;padding:10px 12px;display:grid;gap:3px;background:#101c35;border:1px solid var(--hair)}
+.domains button b{color:var(--gold);font-size:14px}
+.domains button span{color:var(--muted);font-size:13px;font-weight:500}
+#wirefeed{display:grid;gap:8px;margin-top:12px}
+#wirefeed .wblock{background:#0b1328;border:1px solid var(--hair);border-radius:10px;padding:9px 11px;min-width:0}
+#wirefeed .whead{font:650 12px/1.4 monospace;color:var(--ice);margin-bottom:5px;overflow-wrap:anywhere}
+#wirefeed pre{margin:0;font:12px/1.42 monospace;color:var(--pale);white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:580px){.domains{grid-template-columns:1fr}}
 @media(min-width:1020px) and (max-height:940px){
  header{padding:8px 0}.titleline{margin:10px 0}.titleline>div{display:flex;align-items:baseline;gap:18px}
  .titleline p{margin:0;font-size:15px}h1{font-size:38px}
@@ -292,6 +301,15 @@ button,header button,.headbuttons button,.titleline nav button,#storybuttons but
 <div class="twocol">
 <div id="deskcard"><img id="reviewArt" src="assets/review.webp" alt=""><span><strong>Three reports. How many sources?</strong><span class="hint">Join Echo, Doze and Biscuit on the next shift.</span></span><button id="reviewButton">Review six cases →</button></div>
 </div>
+<div class="twocol">
+<details class="box"><summary>Try generalized resource domains (transit, clinics, food banks, shelters)</summary>
+<p>The same two-queue optimization trap appears whenever a fixed fleet or staff serves unequal demand. Load any domain preset into Pip, Dot, and Miso:</p>
+<div id="domains" class="domains"></div>
+</details>
+<details class="box"><summary>Inspect live A2A wire payloads (PenguinRadio v1.0.0)</summary>
+<p>Live typed <code>RadioRequest</code> / <code>RadioResponse</code> sequence recomputed for your current sliders and goal — identical to what <code>bridge.py</code> exchanges over Fetch.ai uAgents.</p>
+<div id="wirefeed"></div>
+</details></div>
 <div class="twocol">
 <details class="box"><summary>Explore every possible schedule</summary><div id="schedules"></div></details>
 <details class="box"><summary>How the simulation works</summary>
@@ -1169,6 +1187,41 @@ async function morningShow(){
   [btn('On Air bulletin',onAir),btn('Close',hide,'primary')],true);
 }
 $('onair').onclick=onAir;
+
+const DOMAINS=[
+ {id:'transit',name:'Bay City Transit',sub:'80 Market / 20 Lantern Hill · 10 buses',m:80,h:20,n:10},
+ {id:'clinics',name:'Mobile Health Clinics',sub:'96 Downtown / 24 Rural Ridge · 12 hrs',m:96,h:24,n:12},
+ {id:'foodbanks',name:'Community Food Banks',sub:'110 Central / 30 Eastside · 14 vans',m:110,h:30,n:14},
+ {id:'shelters',name:'Winter Warming Shelters',sub:'72 Harbor / 18 North Ward · 8 loops',m:72,h:18,n:8}
+];
+function paintDomains(){
+ set('domains',DOMAINS.map((d,i)=>'<button type="button" data-domain="'+i+'"><b>'+escHtml(d.name)+'</b><span>'+escHtml(d.sub)+'</span></button>').join(''));
+}
+function paintWire(){
+ const p=prompts(current),r=expectedReplies(current);
+ const items=[
+  ['1. studio → PIP · '+p.pip,r.pip],
+  ['2. studio → DOT · '+p.dot+' (from Pip dot_prompt)',r.dot],
+  ['3. studio → MISO · '+p.miso,r.miso]
+ ];
+ set('wirefeed',items.map(([h,obj])=>'<div class="wblock"><div class="whead">'+escHtml(h)+'</div><pre>'+escHtml(JSON.stringify(obj))+'</pre></div>').join(''));
+}
+$('domains').onclick=e=>{
+ const idx=e.target?.closest?.('[data-domain]')?.dataset?.domain;
+ if(idx===undefined)return;
+ const d=DOMAINS[Number(idx)];
+ if(!d)return;
+ patch({m:d.m,h:d.h,n:d.n,policy:'fastest'});
+ pin={...current};
+ record('Loaded domain preset',{domain:d.id,m:d.m,h:d.h,n:d.n});
+ render();
+ $('console').scrollIntoView({block:'center'});
+ note(d.name+' loaded ('+d.m+' / '+d.h+' · '+d.n+' units). Compare Fastest vs Both routes.');
+};
+const _baseRender=render;
+render=function(){_baseRender();paintWire()};
+paintDomains();
+
 
 
 render();

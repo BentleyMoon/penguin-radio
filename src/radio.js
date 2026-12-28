@@ -300,3 +300,38 @@ async function morningShow(){
 }
 $('onair').onclick=onAir;
 
+const DOMAINS=[
+ {id:'transit',name:'Bay City Transit',sub:'80 Market / 20 Lantern Hill · 10 buses',m:80,h:20,n:10},
+ {id:'clinics',name:'Mobile Health Clinics',sub:'96 Downtown / 24 Rural Ridge · 12 hrs',m:96,h:24,n:12},
+ {id:'foodbanks',name:'Community Food Banks',sub:'110 Central / 30 Eastside · 14 vans',m:110,h:30,n:14},
+ {id:'shelters',name:'Winter Warming Shelters',sub:'72 Harbor / 18 North Ward · 8 loops',m:72,h:18,n:8}
+];
+function paintDomains(){
+ set('domains',DOMAINS.map((d,i)=>'<button type="button" data-domain="'+i+'"><b>'+escHtml(d.name)+'</b><span>'+escHtml(d.sub)+'</span></button>').join(''));
+}
+function paintWire(){
+ const p=prompts(current),r=expectedReplies(current);
+ const items=[
+  ['1. studio → PIP · '+p.pip,r.pip],
+  ['2. studio → DOT · '+p.dot+' (from Pip dot_prompt)',r.dot],
+  ['3. studio → MISO · '+p.miso,r.miso]
+ ];
+ set('wirefeed',items.map(([h,obj])=>'<div class="wblock"><div class="whead">'+escHtml(h)+'</div><pre>'+escHtml(JSON.stringify(obj))+'</pre></div>').join(''));
+}
+$('domains').onclick=e=>{
+ const idx=e.target?.closest?.('[data-domain]')?.dataset?.domain;
+ if(idx===undefined)return;
+ const d=DOMAINS[Number(idx)];
+ if(!d)return;
+ patch({m:d.m,h:d.h,n:d.n,policy:'fastest'});
+ pin={...current};
+ record('Loaded domain preset',{domain:d.id,m:d.m,h:d.h,n:d.n});
+ render();
+ $('console').scrollIntoView({block:'center'});
+ note(d.name+' loaded ('+d.m+' / '+d.h+' · '+d.n+' units). Compare Fastest vs Both routes.');
+};
+const _baseRender=render;
+render=function(){_baseRender();paintWire()};
+paintDomains();
+
+
