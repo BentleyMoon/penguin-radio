@@ -3,7 +3,7 @@
 # Penguin Radio (PGN-106.5)
 
 > **Live Interactive Studio:** https://bentleymoon.github.io/penguin-radio/  
-> **Narrated Demo Video (4-Voice Broadcast):** https://bentleymoon.github.io/penguin-radio/demo.html  
+> **Narrated Demo Video (5-Voice Broadcast, 90s):** https://bentleymoon.github.io/penguin-radio/demo.html  
 > **Docs:** [Agent Setup](docs/AGENTS-SETUP.md) · [On Air](docs/ON-AIR.md) · [Cast](docs/CAST.md) · [Writeup](WRITEUP.md)
 
 Run Bay City's morning buses. **Pip** finds a 3.00-minute average wait across 10 hourly departures—by giving Lantern Hill zero buses. Answer line 2 to hear from **Dot**, who recounts total coverage and catches the 20 riders left out of Pip's average. Review the timetable with **Miso**, who checks whether a one-morning approval is being stretched into a daily run, and put every verified reply **On Air** as a deadpan radio bulletin or full roundtable (**The Morning Frequency**).
