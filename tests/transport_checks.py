@@ -40,6 +40,10 @@ async def check(station):
         print(f'{len(commands)*3} loopback uAgents responses matched across three distinct addresses.')
         for cmd in ('CHECK once used', 'CHECK once once'):
             assert not (await ask('miso', cmd))['executed']
+        async with client.get(origin+'/health') as r:
+            assert r.status == 200
+            h_body = await r.json()
+            assert h_body == dict(ok=True, mode='loopback', protocol='PenguinRadio/1.0.0', agents=list(ROLES))
         for role in ROLES:
             mod = station.modules[role]
             ctx = SimpleNamespace(send=AsyncMock())
@@ -50,7 +54,16 @@ async def check(station):
             assert ack.acknowledged_msg_id == msg.msg_id
             assert json.loads(answer.text()) == json.loads(reply(role, 'demo'))
             assert isinstance(answer.content[-1], mod.EndSessionContent)
-        print('All three chat handlers acknowledged and answered a local SDK chat object.')
+            # Invalid prompt returns usage hint and keeps chat session open (no EndSessionContent).
+            ctx_hint = SimpleNamespace(send=AsyncMock())
+            hint_msg = mod.ChatMessage(timestamp=mod.datetime.now(mod.timezone.utc),
+                                       msg_id=uuid4(), content=[mod.TextContent(text='hello')])
+            await mod.on_chat(ctx_hint, 'reader', hint_msg)
+            ack2, hint_ans = [item.args[1] for item in ctx_hint.send.await_args_list]
+            assert ack2.acknowledged_msg_id == hint_msg.msg_id
+            assert 'Try ' in hint_ans.text()
+            assert not any(isinstance(c, mod.EndSessionContent) for c in hint_ans.content)
+        print('All three chat handlers acknowledged, answered, and kept sessions open on hints.')
         bad = dict(role='pip', run_id=token, command='approve once')
         async with client.post(origin+'/check', json=bad) as r:
             assert r.status == 400

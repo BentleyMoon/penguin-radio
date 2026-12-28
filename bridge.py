@@ -175,6 +175,10 @@ class Station:
         headers = dict(scope['headers'])
         if headers.get(b'host') != self.host.encode():
             return await respond(403)
+        if scope['method'] == 'GET' and path == '/health':
+            health = json.dumps(dict(ok=True, mode=self.mode, protocol='PenguinRadio/1.0.0',
+                                     agents=list(ROLES))).encode()
+            return await respond(200, health)
         if scope['method'] == 'GET' and path in FILES:
             name, mime = FILES[path]
             body = (ROOT / name).read_bytes()
@@ -244,14 +248,51 @@ async def run_show(server, station, parts, result):
         server.should_exit = True
 
 
-async def serve(port, live, open_page=False, show_args=None):
+async def run_check(server, station, result):
+    import time
+    while not server.started:
+        await asyncio.sleep(.1)
+    try:
+        run = secrets.token_hex(16)
+        pip_cmd = handlers.EXAMPLES['pip']
+        t0 = time.perf_counter()
+        pip_ans = (await asyncio.wait_for(station.ask('pip', pip_cmd, run), 15))['answer']
+        t1 = time.perf_counter()
+        if pip_ans != handlers.pip(pip_cmd):
+            raise ValueError('Pip parity mismatch')
+        dot_cmd = pip_ans['dot_prompt']
+        dot_ans = (await asyncio.wait_for(station.ask('dot', dot_cmd, run), 15))['answer']
+        t2 = time.perf_counter()
+        if dot_ans != handlers.dot(dot_cmd):
+            raise ValueError('Dot parity mismatch')
+        miso_cmd = handlers.EXAMPLES['miso']
+        miso_ans = (await asyncio.wait_for(station.ask('miso', miso_cmd, run), 15))['answer']
+        t3 = time.perf_counter()
+        if miso_ans != handlers.miso(miso_cmd):
+            raise ValueError('Miso parity mismatch')
+        print(f'Penguin Radio bridge check ({station.mode}) — ALL 3 AGENTS VERIFIED:', flush=True)
+        print(f'  PIP  [{int((t1-t0)*1000):4d} ms] {pip_cmd} -> {pip_ans["market"]}/{pip_ans["hill"]}, {pip_ans["excluded"]} excluded', flush=True)
+        print(f'  DOT  [{int((t2-t1)*1000):4d} ms] {dot_cmd} -> {dot_ans["served"]}/{dot_ans["initial"]} served, {dot_ans["excluded"]} excluded', flush=True)
+        print(f'  MISO [{int((t3-t2)*1000):4d} ms] {miso_cmd} -> executed={miso_ans["executed"]}, {miso_ans["verdict"]}', flush=True)
+    except Exception as exc:
+        result['error'] = f'Bridge check failed ({type(exc).__name__}: {exc}).'
+    finally:
+        server.should_exit = True
+
+
+async def serve(port, live, open_page=False, show_args=None, check_only=False):
     station = Station(port, live)
     print(f'Open {station.origin}/ ({station.mode}). Ctrl+C stops the server.', flush=True)
     config = uvicorn.Config(station, host='127.0.0.1', port=port, lifespan='off',
                             access_log=False, proxy_headers=False, ws='none', log_level='warning')
     server = uvicorn.Server(config)
     result = {}
-    runner = asyncio.create_task(run_show(server, station, show_args, result)) if show_args is not None else None
+    if check_only:
+        runner = asyncio.create_task(run_check(server, station, result))
+    elif show_args is not None:
+        runner = asyncio.create_task(run_show(server, station, show_args, result))
+    else:
+        runner = None
     opener = asyncio.create_task(open_local(server, station.origin)) if open_page else None
     try:
         await server.serve()
@@ -273,12 +314,15 @@ if __name__ == '__main__':
     parser.add_argument('--live', type=Path, help='JSON file with three public hosted addresses')
     parser.add_argument('--show', nargs='*', default=None, metavar='N',
                         help='print one Morning Frequency transcript over real transport, then exit')
+    parser.add_argument('--check', action='store_true',
+                        help='verify Pip, Dot, and Miso parity over real transport, then exit')
     args = parser.parse_args()
     if not 1024 <= args.port <= 65535:
         parser.error('Choose a port from 1024 to 65535.')
     try:
         outcome = asyncio.run(serve(args.port, addresses(args.live) if args.live else None,
-                                    args.open, args.show))
+                                    args.open and args.show is None and not args.check,
+                                    args.show, args.check))
         if outcome.get('error'):
             print(outcome['error'], file=sys.stderr)
             raise SystemExit(1)

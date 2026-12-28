@@ -1,0 +1,40 @@
+name: Verify Penguin Radio
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  deterministic-suite:
+    name: Deterministic Parity & 25,806 Checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run zero-dependency verify.py (25,806+ checks)
+        run: python verify.py
+      - name: Run zero-dependency Morning Frequency broadcast
+        run: python agents/frequency.py 80 20 10 fastest
+
+  uagents-transport:
+    name: Live uAgents 0.26.1 Loopback & Wire Protocol
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Fetch.ai uAgents requirements
+        run: python -m pip install -r requirements.txt
+      - name: Run live loopback uAgents transport checks
+        run: python -B tests/transport_checks.py
+      - name: Verify single-command CLI bridge check
+        run: python -B bridge.py --check
+      - name: Verify live Morning Frequency over loopback uAgents
+        run: python -B bridge.py --show

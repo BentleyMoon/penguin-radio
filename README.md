@@ -1,4 +1,4 @@
-![tag:innovationlab](https://img.shields.io/badge/innovationlab-3D8BD3) ![tag:hackathon](https://img.shields.io/badge/hackathon-5F43F1) ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+![tag:innovationlab](https://img.shields.io/badge/innovationlab-3D8BD3) ![tag:hackathon](https://img.shields.io/badge/hackathon-5F43F1) ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg) [![Verify Penguin Radio](https://github.com/BentleyMoon/penguin-radio/actions/workflows/verify.yml/badge.svg)](https://github.com/BentleyMoon/penguin-radio/actions/workflows/verify.yml)
 
 # Penguin Radio (PGN-106.5)
 

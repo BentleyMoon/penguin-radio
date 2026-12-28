@@ -54,4 +54,12 @@ for role in ('pip','dot','miso'):
         assert 'Try' in h.reply(role,bad)
     if role!='pip':
         assert 'Try' in h.reply(role,'AIR NEWS '+h.EXAMPLES['pip'])
-print('Three handler examples, 8 fixtures, 12 broadcasts, one morning show, invalid input and read-only scope passed. Hosted transport untested.')
+
+# Generalized two-alternative resource domains: fastest excludes minority queue, access serves 100%.
+for m, h_q, n, expected_excluded in ((80, 20, 10, 20), (96, 24, 12, 24), (110, 30, 14, 30), (72, 18, 8, 18)):
+    fast = h.pip(f'PLAN {m} {h_q} {n} fastest')
+    both = h.pip(f'PLAN {m} {h_q} {n} access')
+    assert fast['excluded'] == expected_excluded and both['excluded'] == 0
+    assert h.dot(fast['dot_prompt'])['excluded'] == expected_excluded
+    assert h.dot(both['dot_prompt'])['excluded'] == 0
+print('Three handler examples, 8 fixtures, 4 resource domains, 12 broadcasts, one morning show, invalid input and read-only scope passed. Hosted transport untested.')
